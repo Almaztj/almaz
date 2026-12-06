@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Almaz_shop_tj</title>
+<style>
+:root{--bg:#fff7f6;--card:#fff;--card2:#fff;--ink:#2a1214;--mute:#8a6a6c;--ac:#e11d2e;--ac2:#ff5a4d;--dk:#9d0f1c;--line:#f1d9d7;--pill:#ffe6e3;--ok:#16a36a;--bad:#e11d2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150506;--card:#241012;--card2:#2e1417;--ink:#fbeaea;--mute:#b58f91;--line:#3a1a1d;--pill:#3a1519;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150506;--card:#241012;--card2:#2e1417;--ink:#fbeaea;--mute:#b58f91;--line:#3a1a1d;--pill:#3a1519;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;max-width:560px;margin:auto;padding-bottom:120px;min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-size:22px}
+.brand{flex:1;line-height:1.2;min-width:0}.brand b{font-size:17px}.brand small{color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ib{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;font-size:18px}
+h2{margin:6px 16px 12px;font-size:26px}
+.hero{margin:6px 16px 18px;padding:22px;border-radius:22px;color:#fff;background:linear-gradient(120deg,var(--dk),var(--ac) 55%,var(--ac2))}
+.hero h3{margin:0 0 6px;font-size:24px}.hero p{margin:0 0 14px;opacity:.9}
+.btn{border:0;background:var(--ac);color:#fff;font:inherit;font-weight:700;border-radius:24px;padding:12px 20px;cursor:pointer}
+.hero .btn{background:#fff;color:var(--ac)}.btn:disabled{opacity:.45}
+.btn.s{background:var(--pill);color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.p .n{font-size:24px;font-weight:800}.p .s{color:var(--mute);font-size:13px}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.p .pr{font-weight:700}
+.add{width:40px;height:40px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:18px;cursor:pointer}
+.tag{position:absolute;top:10px;right:10px;background:var(--ac);color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px}
+.chips{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.box{margin:0 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.big{background:linear-gradient(120deg,var(--dk),var(--ac));color:#fff;border:0;border-radius:20px;padding:22px;margin:0 16px 14px}
+.big b{font-size:38px;display:block}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px 12px}
+.amts button{padding:12px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+input:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.menu{margin:0 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.menu div{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;cursor:pointer}
+.menu div:last-child{border:0}.menu span{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px 14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stats b{font-size:20px;display:block}.stats small{color:var(--mute)}
+.me{margin:0 16px 14px;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 20px));display:flex;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.22);z-index:9}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:10.5px;padding:8px 1px;border-radius:24px;cursor:pointer}
+nav button.on{background:var(--pill);color:var(--ac);font-weight:700}
+nav i{display:block;font-style:normal;font-size:20px}
+.ord{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;z-index:20;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.back{margin:0 16px 10px;background:none;border:0;color:var(--ac);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+.steps{display:flex;gap:8px;padding:0 16px 12px}
+.steps span{flex:1;text-align:center;padding:9px 4px;font-size:13px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.steps span.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.steps span.dn{color:var(--ok)}
+.row2{display:flex;gap:8px}
+.sec{border-top:1px solid var(--line);padding:12px 0}
+.ib{position:relative}
+.dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:none;place-items:center;line-height:18px;text-align:center}
+.dot.on{display:block}
+.wel{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:30;padding:20px}
+.wel.on{display:grid}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 22px;width:min(360px,100%);text-align:center;animation:pop .25s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.mth{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px solid var(--line);background:var(--card2);border-radius:18px;margin-bottom:8px;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.mth.on{border:2px solid var(--ac);padding:9px}
+.mi{width:48px;height:48px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:var(--pill);font-size:24px;flex:none}
+.mi img{width:100%;height:100%;object-fit:cover}
+.mt{flex:1;min-width:0}.mt small{display:block;color:var(--mute);font-weight:400}
+.rd{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none}.rd.on{border:8px solid var(--ac)}
+.ar{color:var(--mute);font-size:24px}
+.sum{background:var(--bg);border-radius:16px;padding:8px 14px;margin:12px 0}
+.lbl{color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.5px;margin:6px 4px 8px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" onclick="lg()">💎</div>
+<div class="brand"><b>Almaz_shop_tj</b><small id="hid"></small></div>
+<div class="bal" id="hb" onclick="go('bal')">0 с +</div>
+<div class="ib" onclick="go('msgs')" aria-label="Паёмҳо">🔔<span class="dot" id="dot"></span></div>
+<div class="ib" onclick="th()" aria-label="Мавзӯъ">☀</div>
+</header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div class="toast" id="t"></div>
+<div class="wel" id="wel" onclick="if(event.target==this)closeWel()"></div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ===== ТАНЗИМОТ ===== */
+var FBC={apiKey:"AIzaSyCaiZ9EfeiDZvZqJk_3C_yD3ErNyFgZEWA",authDomain:"almaz-shop-tj-2026.firebaseapp.com",databaseURL:"https://almaz-shop-tj-2026-default-rtdb.firebaseio.com",projectId:"almaz-shop-tj-2026",appId:"1:984362903513:web:172084df82e6c075995bc8"};
+var NICK_URL='/.netlify/functions/nick?id=';   /* API-и номи аккаунти Free Fire (агар дошта бошед): NICK_URL+ID → {"name":"..."} */
+var TG_URL='',SUP_URL='';  /* пайвандҳои Telegram ва дастгирӣ (ихтиёрӣ) */
+var ADM_DOM='@almaz.app';  /* админ: 992+рақам+ADM_DOM */
+/* ==================== */
+
+var BK={dc:{n:'Dc',img:'data:image/jpeg;base64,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'},alif:{n:'Alif',img:'data:image/jpeg;base64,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'},esx:{n:'Эсхата',img:'data:image/jpeg;base64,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'}},BKL=['dc','alif','esx'];
+var DEF=[
+{n:'110',u:'алмос',p:8.5,c:'Алмос'},{n:'341',u:'алмос',p:26,c:'Алмос',h:1},
+{n:'572',u:'алмос',p:41,c:'Алмос'},{n:'1166',u:'алмос',p:81,c:'Алмос',h:1},
+{n:'2398',u:'алмос',p:160,c:'Алмос'},{n:'6160',u:'алмос',p:400,c:'Алмос',tg:'ФОИДАНОК'},
+{n:'Ҳафтаина',u:'Free Fire',p:16,c:'Ваучер',h:1},{n:'Лайт',u:'Free Fire',p:5,c:'Ваучер'},
+{n:'Моҳона',u:'Free Fire',p:60,c:'Ваучер'},{n:'Level 6',u:'Free Fire',p:5.5,c:'Level Up'},
+{n:'Level 10',u:'Free Fire',p:6,c:'Level Up'},{n:'Level 15',u:'Free Fire',p:7,c:'Level Up'},
+{n:'Level 20',u:'Free Fire',p:8,c:'Level Up'},{n:'Level 25',u:'Free Fire',p:8,c:'Level Up'},
+{n:'Level 30',u:'Free Fire',p:9,c:'Level Up'}];
+
+var S={msgs:[],inbox:[],mt:'all',welcomed:0,pal:'red',nick:null,nm:{},bank:null,cb:null,pid:0,tab:'shop',cat:'Ҳама',cart:[],prods:{},cards:{},bal:0,me:null,uid:null,orders:[],checks:[],adm:false,amt:0,conf:0,cardSel:null,gid:'',chk:null,sel:null,ready:false,needReg:false,err:'',at:'chk',rt:5,rx:''};
+var A={users:{},orders:[],checks:[],reviews:[],imgs:{},nick:null,msgs:[]};
+
+var PAL={green:{n:'Сабз',h:152,s:72,l:30},purple:{n:'Бунафш',h:265,s:62,l:48},orange:{n:'Норинҷӣ',h:22,s:92,l:44},red:{n:'Сурх',h:354,s:78,l:46},blue:{n:'Кабуд',h:214,s:84,l:46},pink:{n:'Гулобӣ',h:330,s:72,l:46}};
+function isDark(){var a=document.documentElement.getAttribute('data-theme');return a?a=='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function pal(){var st0=document.documentElement.style;if(S.pal=='red'||!PAL[S.pal]){['--bg','--card','--card2','--ink','--mute','--line','--pill','--ac','--ac2','--dk'].forEach(function(k){st0.removeProperty(k)});return}var p=PAL[S.pal],h=p.h,d=isDark(),st=document.documentElement.style,H=function(a,b){return 'hsl('+h+','+a+'%,'+b+'%)'};
+var v=d?{'--bg':H(45,5),'--card':H(30,10),'--card2':H(28,14),'--ink':H(60,95),'--mute':H(12,62),'--line':H(25,20),'--pill':H(35,16)}:{'--bg':H(60,97),'--card':'#fff','--card2':'#fff','--ink':H(40,12),'--mute':H(12,45),'--line':H(35,88),'--pill':H(80,93)};
+v['--ac']=H(p.s,p.l+(d?8:0));v['--ac2']=H(Math.min(100,p.s+10),p.l+(d?24:20));v['--dk']=H(p.s,Math.max(14,p.l-16));
+for(var k in v)st.setProperty(k,v[k])}
+try{var sp=localStorage.getItem('apal');if(sp&&PAL[sp])S.pal=sp}catch(e){}
+pal();try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',pal)}catch(e){}
+var fbok=!!FBC.apiKey&&typeof firebase!=='undefined',auth,db,auth2,db2,TS,admRefs=[],LOCK={};
+
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f(x){return String(+(+x).toFixed(2)).replace('.',',')+' с'}
+function tm(t){return t?new Date(t).toLocaleString('ru-RU'):''}
+function toast(m){var t=$('t');t.textContent=m;t.className='toast on';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className='toast'},2200)}
+function fail(e){console.error(e);var c=(e&&e.code)||'';S.err=c=='auth/admin-restricted-operation'||c=='auth/operation-not-allowed'?'Firebase: Anonymous Authentication фаъол нест':'Хатогӣ: '+(c||(e&&e.message)||e);toast(S.err);r()}
+function pl(){return Object.keys(S.prods||{}).map(function(k){var p=S.prods[k];return Object.assign({k:k},p)}).sort(function(a,b){return(a.o||0)-(b.o||0)})}
+function ca(){return Object.keys(S.cards||{}).map(function(k){return Object.assign({k:k},S.cards[k])})}
+function arr(s){var l=[];s.forEach(function(c){var v=c.val();v.id=c.key;l.push(v)});return l.sort(function(a,b){return(b.t||0)-(a.t||0)})}
+function th(){var h=document.documentElement,c=h.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=c=='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('ath',n)}catch(e){}pal()}
+try{var tt=localStorage.getItem('ath');if(tt)document.documentElement.setAttribute('data-theme',tt)}catch(e){}pal();
+try{var tg=Telegram.WebApp;tg.ready();tg.expand()}catch(e){}
+
+/* ===== Рендер бе гум кардани ворид ===== */
+var PEND=0;
+function rr(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('v').contains(a)){PEND=1;return}r(1)}
+document.addEventListener('focusout',function(){if(PEND)setTimeout(function(){var a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){PEND=0;r(1)}},200)});
+function go(t){if(t=='adm'&&!S.adm)t='admlogin';S.tab=t;r();if(t=='msgs')markSeen()}
+
+/* ===== Firebase ===== */
+function initFB(){
+firebase.initializeApp(FBC);auth=firebase.auth();db=firebase.database();TS=firebase.database.ServerValue.TIMESTAMP;
+var a2=firebase.initializeApp(FBC,'adm');auth2=a2.auth();db2=a2.database();
+db.ref('products').on('value',function(s){S.prods=s.val()||{};rr()},function(e){console.error(e)});
+db.ref('settings/theme').on('value',function(s){var v=s.val();S.pal=(v&&PAL[v])?v:'red';try{localStorage.setItem('apal',S.pal)}catch(e){}pal()},function(e){console.error(e)});
+auth.onAuthStateChanged(function(u){if(!u){auth.signInAnonymously().catch(fail);return}startUser(u.uid)});
+auth2.onAuthStateChanged(function(u){var was=S.adm;S.adm=!!(u&&u.email);if(S.adm&&!was)startAdmin();if(!S.adm&&was)stopAdmin();if(S.adm&&S.tab=='admlogin')S.tab='adm';if(!S.adm&&S.tab=='adm')S.tab='admlogin';r(1)});
+}
+function startUser(uid){S.uid=uid;
+db.ref('messages').orderByChild('t').limitToLast(30).on('value',function(s){S.msgs=arr(s);rr()},function(e){console.error(e)});
+db.ref('inbox/'+uid).on('value',function(s){S.inbox=arr(s).map(function(m){m.p=1;return m});rr()},function(e){console.error(e)});
+db.ref('settings/nick').on('value',function(s){S.nick=s.val();rr()},function(e){console.error(e)});
+db.ref('cards').on('value',function(s){S.cards=s.val()||{};rr()},function(e){console.error(e)});
+db.ref('users/'+uid).on('value',function(s){var v=s.val();S.ready=true;S.err='';if(v){S.me=v;S.bal=+v.bal||0;S.needReg=false}else{S.me=null;S.bal=0;S.needReg=true}rr()},fail);
+db.ref('orders').orderByChild('uid').equalTo(uid).on('value',function(s){S.orders=arr(s);rr()},function(e){console.error(e)});
+db.ref('checks').orderByChild('uid').equalTo(uid).on('value',function(s){S.checks=arr(s);rr()},function(e){console.error(e)});
+}
+function startAdmin(){
+db2.ref('products').once('value').then(function(s){if(!s.exists()){var u={};DEF.forEach(function(p,i){u['p'+(i+1)]=Object.assign({o:i},p)});db2.ref('products').update(u)}});
+function w(path,fn){var rf=db2.ref(path);rf.on('value',function(s){fn(s);rr()},function(e){console.error(e)});admRefs.push(rf)}
+w('users',function(s){A.users=s.val()||{}});
+w('settings/nick',function(s){A.nick=s.val()});
+w('orders',function(s){A.orders=arr(s)});
+w('checks',function(s){A.checks=arr(s)});
+w('reviews',function(s){A.reviews=arr(s)});
+w('messages',function(s){A.msgs=arr(s)});
+}
+function stopAdmin(){admRefs.forEach(function(x){x.off()});admRefs=[];A={users:{},orders:[],checks:[],reviews:[],imgs:{}}}
+
+/* ===== Корбар ===== */
+
+function allMsgs(){return S.msgs.concat(S.inbox).sort(function(a,b){return(b.t||0)-(a.t||0)})}
+function seenT(){var v=0;try{v=+localStorage.getItem('aseen_'+S.uid)||0}catch(e){}return v||(S.me&&S.me.t)||0}
+function unread(){var s=seenT();return allMsgs().filter(function(m){return(m.t||0)>s}).length}
+function markSeen(){var mx=allMsgs().reduce(function(a,m){return Math.max(a,m.t||0)},0);if(mx)try{localStorage.setItem('aseen_'+S.uid,mx)}catch(e){}dotUp()}
+function dotUp(){var d=$('dot');if(!d)return;var u=S.ready&&S.me?unread():0;d.textContent=u>9?'9+':u;d.className='dot'+(u?' on':'')}
+var WT=0;
+function closeWel(){clearTimeout(WT);var w=$('wel');w.className='wel';w.innerHTML=''}
+function welcome(){S.welcomed=1;var u=unread(),w=$('wel');
+w.innerHTML='<div class="wc"><div style="font-size:56px">💎</div><h2 style="margin:6px 0 4px">Хуш омадед!</h2><div style="color:var(--mute)">+'+esc(S.me.phone)+'</div>'+(u?'<button class="chip on" style="margin-top:14px" onclick="closeWel();go(\'msgs\')">🔔 '+u+' паёми нав</button>':'')+'<button class="btn" style="width:100%;margin-top:16px" onclick="closeWel()">Давом додан</button></div>';
+w.className='wel on';clearTimeout(WT);WT=setTimeout(closeWel,5000)}
+function doreg(){var v=$('ph').value;if(v.length!=9)return toast('Рақам бояд 9 рақама бошад');
+db.ref('users/'+S.uid).set({phone:'992'+v,bal:0,t:TS}).catch(fail)}
+function reg(){$('nav').innerHTML='';$('hid').textContent='';$('v').innerHTML='<div class="box" style="margin-top:40px"><h2 style="margin:0 0 8px">Хуш омадед!</h2><p style="color:var(--mute)">Барои давом додан рақами телефони худро ворид кунед.</p><div style="display:flex;gap:8px;align-items:center"><b style="font-size:18px">+992</b><input id="ph" inputmode="numeric" maxlength="9" placeholder="901234567" oninput="this.value=this.value.replace(/[^0-9]/g,\'\')"></div><button class="btn" style="width:100%;margin-top:8px" onclick="doreg()">Давом додан</button></div>'}
+
+/* ===== Харид ===== */
+function rec(){try{return JSON.parse(localStorage.getItem('arec')||'[]')}catch(e){return[]}}
+function saveRec(id,nm){try{var l=rec().filter(function(x){return x.id!=id});l.unshift({id:id,name:nm||''});localStorage.setItem('arec',JSON.stringify(l.slice(0,3)))}catch(e){}}
+function mkOrders(keys,gid,name){
+var tot=0,u={};
+keys.forEach(function(k){var p=S.prods[k];if(!p)return;tot+=p.p;var id=db.ref('orders').push().key;
+u['orders/'+id]={uid:S.uid,phone:S.me.phone,gid:gid,name:name||'',pid:k,title:p.n+' '+p.u,price:p.p,st:'new',t:TS}});
+tot=+tot.toFixed(2);
+if(!tot)return Promise.reject({message:'Сабад холӣ аст'});
+if(tot>S.bal)return Promise.reject({message:'Баланс кофӣ нест',nb:1});
+u['users/'+S.uid+'/bal']=+(S.bal-tot).toFixed(2);
+return db.ref().update(u).then(function(){return tot})}
+function buyNow(){var p=S.prods[S.sel];if(!p)return;if(!rdy())return toast('Аввал ID-ро санҷед');var nm=S.chk.st=='ok'?S.chk.name:'';
+mkOrders([S.sel],S.gid,nm).then(function(t){saveRec(S.gid,nm);S.chk=null;S.gid='';toast('Харид анҷом ёфт: −'+f(t));go('ord')}).catch(function(e){if(e.nb){toast('Баланс кофӣ нест. Пур кунед');go('bal')}else fail(e)})}
+function buy(){var id=$('gid');if(!id||!id.value.trim())return toast('ID-и бозиро ворид кунед');
+mkOrders(S.cart,id.value.trim(),'').then(function(){saveRec(id.value.trim(),'');S.cart=[];toast('Фармоиш қабул шуд');go('ord')}).catch(function(e){if(e.nb){toast('Баланс кофӣ нест');go('bal')}else toast(e.message||'Хатогӣ')})}
+function add(k){S.cart.push(k);toast('Ба сабад илова шуд');r(1)}
+function opn(k){S.sel=k;S.chk=null;S.gid='';go('det')}
+var LK=0;
+function nickCfg(){if(NICK_URL)return {fn:1};var n=S.nick;return n&&n.on&&n.key?n:null}
+function rdy(){var c=S.chk;return !!(c&&c.id==S.gid&&S.gid&&(c.st=='ok'||c.st=='off'||c.st=='skip'))}
+function stepsHtml(){var ok=rdy();return '<span class="dn">✓ Баста</span><span class="'+(ok?'dn':'on')+'">'+(ok?'✓':'2')+' ID</span><span class="'+(ok?'on':'')+'">3 Харид</span>'}
+function nkHtml(){var p=S.prods[S.sel];if(!p)return '';var c=S.chk,g=S.gid,bt='<button class="btn" style="width:100%;margin-top:10px" onclick="chkNow()">Санҷиш</button>',
+box=function(t,x){return '<div class="box" style="background:var(--pill);margin:10px 0 0"><small style="color:var(--mute)">'+t+'</small><br><b style="font-size:19px">'+x+'</b></div>'},
+buy='<button class="btn" style="width:100%;margin-top:10px" onclick="buyNow()">Харидан · '+f(p.p)+'</button>',
+two='<div class="row2" style="margin-top:10px"><button class="btn s" style="flex:1" onclick="chkNow()">Дубора</button><button class="btn s" style="flex:1" onclick="skipNm()">Бе ном</button></div>';
+if(!c||c.id!=g)return bt;
+if(c.busy)return box('Санҷида истодааст...','⏳');
+if(c.st=='ok')return box('Номи аккаунт',esc(c.name))+buy;
+if(c.st=='nf')return box('ID ёфт нашуд','ID-ро санҷед')+two;
+if(c.st=='err')return box('Санҷиш кор накард','Дубора кӯшиш кунед')+two;
+return box('ID',esc(c.id))+'<small style="color:var(--mute)">Номи бозингар санҷида намешавад.</small>'+buy}
+function paint(){var a=$('nk'),b=$('stp');if(a)a.innerHTML=nkHtml();if(b)b.innerHTML=stepsHtml()}
+function lookup(id){var n=nickCfg();
+if(!n){S.chk={id:id,name:'',st:'off'};paint();return}
+if(S.nm[id]){S.chk={id:id,name:S.nm[id],st:'ok'};paint();return}
+S.chk={id:id,busy:1};paint();
+(n.fn?fetch(NICK_URL+encodeURIComponent(id)).then(function(x){return x.json()}).then(function(j){return {success:!!(j&&j.name),data:{username:j&&j.name}}}):fetch('https://api.neferbyte.com/game-id-checker/'+encodeURIComponent(n.ep||'ff-global')+'/'+encodeURIComponent(id),{headers:{'x-api-key':n.key}}).then(function(x){return x.json()})).then(function(j){if(S.gid!=id)return;
+if(j&&j.success&&j.data&&j.data.username){S.nm[id]=j.data.username;S.chk={id:id,name:j.data.username,st:'ok'}}else S.chk={id:id,name:'',st:'nf'};paint()}).catch(function(){if(S.gid!=id)return;S.chk={id:id,name:'',st:'err'};paint()})}
+function chkNow(){var g=S.gid||'';if(g.length<6)return toast('ID-и дурустро ворид кунед');lookup(g)}
+function skipNm(){S.chk={id:S.gid,name:'',st:'skip'};paint()}
+function gidIn(el){var v=el.value.replace(/[^0-9]/g,'');el.value=v;S.gid=v;clearTimeout(LK);if(S.chk&&S.chk.id!=v)S.chk=null;paint();
+if(v.length>=8&&nickCfg()){if(S.nm[v]){S.chk={id:v,name:S.nm[v],st:'ok'};paint()}else LK=setTimeout(function(){if(S.gid==v&&!S.chk)lookup(v)},700)}}
+function pick(i){var x=rec()[i];if(!x)return;S.gid=x.id;S.chk=null;r(1);if(S.gid.length>=8)lookup(S.gid)}
+
+/* ===== Баланс ===== */
+function bc(k){return ca().filter(function(c){return (c.bk||'oth')==k})}
+function bico(k){return k=='oth'?'🏛':'<img src="'+BK[k].img+'" alt="">'}
+function bnm(k){return k=='oth'?'Бонкҳои дигар':BK[k].n}
+function pickBank(k){S.bank=k;var L=bc(k);S.cardSel=L.length==1?L[0].k:null;r(1)}
+function amtIn(v){S.amt=+v;var g=$('go');if(!g)return;var ok=S.amt>=2;g.disabled=!ok;g.textContent=ok?'Тасдиқ кардан · '+S.amt+' с 😊':'Маблағро интихоб кунед'}
+function goc(){if(!(S.amt>=2))return toast('Ҳадди ақал 2 сомонӣ');S.conf=1;S.cardSel=null;S.bank=null;S.pid=Math.floor(10000+Math.random()*89999);r()}
+function cpc(k){var c=S.cards[k];if(c)cpt(c.n)}
+function cpt(n){try{navigator.clipboard.writeText(n).then(function(){toast('Нусха шуд')},function(){toast(n)})}catch(e){toast(n)}}
+function sendchk(){var inp=$('cf');if(!(S.amt>=2))return toast('Маблағро интихоб кунед');var card=S.cards[S.cardSel];if(!card)return toast('Кортро интихоб кунед');if(!inp||!inp.files[0])return toast('Расми чекро интихоб кунед');
+var amt=S.amt,fr=new FileReader();
+fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+var id=db.ref('checks').push().key,u={};
+u['checks/'+id]={uid:S.uid,phone:S.me.phone,amt:amt,bank:card.b||'',cn:card.n||'',st:'new',t:TS};
+u['checkImgs/'+id]=c.toDataURL('image/jpeg',0.7);
+db.ref().update(u).then(function(){S.amt=0;S.conf=0;S.cardSel=null;S.bank=null;toast('Чек фиристода шуд. Интизор шавед');r()}).catch(fail)};
+im.onerror=function(){toast('Расм кушода нашуд')};im.src=fr.result};
+fr.readAsDataURL(inp.files[0])}
+function stl(s){return s=='ok'?'<b style="color:var(--ok)">Қабул шуд</b>':s=='bad'?'<b style="color:var(--bad)">Хато</b>':'<span style="color:var(--mute)">Дар интизорӣ</span>'}
+function ost(s){return s=='done'?'<span style="color:var(--ok)">Иҷро шуд</span>':s=='refund'?'<span style="color:var(--bad)">Баргардонида шуд</span>':'<span style="color:var(--mute)">Дар интизорӣ</span>'}
+
+/* ===== Отзыв ===== */
+function sendrev(){var x=$('rt').value.trim();if(!x)return toast('Матнро нависед');
+db.ref('reviews').push({uid:S.uid,ph:S.me.phone,r:S.rt||5,x:x.slice(0,500),t:TS}).then(function(){S.rx='';S.rt=5;toast('Раҳмат! Отзыв фиристода шуд');go('prof')}).catch(fail)}
+
+/* ===== Админ ===== */
+var LC=0,LT=0,FA=0,FL=0;
+function lg(){var n=Date.now();LC=(n-LT<1200)?LC+1:1;LT=n;if(LC>=20){LC=0;S.adm?go('adm'):go('admlogin')}}
+function alog(){var n=Date.now();if(n<FL)return toast('Баъдтар кӯшиш кунед');var ph=$('ap1').value,p=$('ap2').value;if(ph.length!=9||!p)return toast('Рақам ва паролро ворид кунед');
+auth2.signInWithEmailAndPassword('992'+ph+ADM_DOM,p).then(function(){FA=0}).catch(function(){FA++;if(FA>=5){FA=0;FL=n+60000;toast('Бисёр кӯшиш. 1 дақиқа интизор шавед')}else toast('Рақам ё парол нодуруст')})}
+function alo(){auth2.signOut();S.tab='shop';r()}
+function pcount(){return A.checks.filter(function(c){return c.st=='new'}).length}
+function ocount(){return A.orders.filter(function(o){return o.st=='new'}).length}
+function decide(id,st){var c=A.checks.find(function(x){return x.id==id});if(!c||c.st!='new'||LOCK[id])return;LOCK[id]=1;
+db2.ref('checks/'+id+'/st').transaction(function(cur){return cur==='new'?st:undefined}).then(function(res){
+if(!res.committed)return;
+if(st=='ok')return db2.ref('users/'+c.uid+'/bal').transaction(function(v){return +((+v||0)+c.amt).toFixed(2)})}).then(function(){toast(st=='ok'?'Қабул шуд: +'+c.amt+' с':'Чек рад карда шуд')}).catch(fail).then(function(){delete LOCK[id]})}
+function fin(id){db2.ref('orders/'+id+'/st').transaction(function(c){return c==='new'?'done':undefined}).then(function(){toast('Иҷро шуд')}).catch(fail)}
+function refund(id){var o=A.orders.find(function(x){return x.id==id});if(!o||o.st!='new'||LOCK[id])return;LOCK[id]=1;
+db2.ref('orders/'+id+'/st').transaction(function(c){return c==='new'?'refund':undefined}).then(function(res){
+if(!res.committed)return;return db2.ref('users/'+o.uid+'/bal').transaction(function(v){return +((+v||0)+o.price).toFixed(2)})}).then(function(){toast('Пул баргардонида шуд')}).catch(fail).then(function(){delete LOCK[id]})}
+function showimg(id){db2.ref('checkImgs/'+id).once('value').then(function(s){A.imgs[id]=s.val()||'-';r(1)}).catch(fail)}
+function addc(){var bk=S.cb;if(!bk)return toast('Бонкро интихоб кунед');var n=$('cn').value.trim(),h=$('ch').value.trim(),b=bk=='oth'?$('cbn').value.trim():BK[bk].n;if(!b)return toast('Номи бонкро ворид кунед');if(!n)return toast('Рақами кортро ворид кунед');db2.ref('cards').push({bk:bk,b:b,n:n,h:h}).then(function(){toast('Корт илова шуд')}).catch(fail)}
+function delc(k){db2.ref('cards/'+k).remove().catch(fail)}
+function setpr(k,v){v=+v;if(!(v>0))return toast('Нарх нодуруст аст');db2.ref('products/'+k+'/p').set(v).then(function(){toast('Нарх нав шуд')}).catch(fail)}
+function delp(k){if(confirm('Нест кунем?'))db2.ref('products/'+k).remove().catch(fail)}
+function addp(){var n=$('an').value.trim(),p=+$('ap').value,c=$('ac').value;if(!n||!p)return toast('Ном ва нархро ворид кунед');
+db2.ref('products').push({n:n,u:c=='Алмос'?'алмос':'Free Fire',p:p,c:c,o:Date.now()}).then(function(){toast('Маҳсулот илова шуд')}).catch(fail)}
+function setTheme(k){if(!PAL[k])return;S.pal=k;pal();try{localStorage.setItem('apal',k)}catch(e){}db2.ref('settings/theme').set(k).then(function(){toast('Ранг иваз шуд')}).catch(fail);r(1)}
+function saveNick(){db2.ref('settings/nick').set({on:$('non').value=='1'?1:0,ep:$('nep').value,key:$('nky').value.trim()}).then(function(){toast('Сабт шуд')}).catch(fail)}
+function testNick(){var id=$('ntid').value.trim(),k=$('nky').value.trim(),o=$('ntr');if(id.length<6)return toast('ID-ро ворид кунед');if(!k)return toast('Калидро ворид кунед');o.textContent='Санҷида истодааст...';
+fetch('https://api.neferbyte.com/game-id-checker/'+encodeURIComponent($('nep').value)+'/'+encodeURIComponent(id),{headers:{'x-api-key':k}}).then(function(x){return x.json()}).then(function(j){o.textContent=j&&j.success&&j.data?'✓ Ном: '+j.data.username:'✗ '+((j&&j.msg)||JSON.stringify(j))}).catch(function(){o.textContent='✗ Хатои шабака: интернет ё иҷозати браузер (CORS). Дар ин ҳол санҷиш аз сайт кор намекунад.'})}
+function hideOrd(id){if(!confirm('Ин фармоишро аз таърихи админ нест кунем?'))return;db2.ref('orders/'+id+'/hid').set(1).then(function(){toast('Нест шуд')}).catch(fail)}
+function sendMsg(){var x=$('mtx').value.trim();if(!x)return toast('Матнро нависед');var T=S.mt||'all',rf=T=='all'?db2.ref('messages'):db2.ref('inbox/'+T);
+rf.push({x:x,t:TS}).then(function(){$('mtx').value='';toast(T=='all'?'Паём ба ҳама фиристода шуд':'Паём фиристода шуд')}).catch(fail)}
+function delMsg(id){if(confirm('Паёмро нест кунем?'))db2.ref('messages/'+id).remove().catch(fail)}
+function setbal(uid,v){if(v===''||isNaN(+v)||+v<0)return toast('Маблағро ворид кунед');db2.ref('users/'+uid+'/bal').set(+v).then(function(){toast('Баланс нав шуд')}).catch(fail)}
+
+/* ===== Намоишҳо ===== */
+function card(p){return '<div class="p" onclick="opn(\''+p.k+'\')">'+(p.h?'<span class="tag">ХИТ</span>':p.tg?'<span class="tag" style="background:var(--ok)">'+esc(p.tg)+'</span>':'')+'<div>💎</div><div class="n">'+esc(p.n)+'</div><div class="s">'+esc(p.u)+'</div><div class="row"><span class="pr">'+f(p.p)+'</span><button class="add" onclick="event.stopPropagation();add(\''+p.k+'\')" aria-label="Ба сабад">🛒</button></div></div>'}
+var V={
+shop:function(){var cats=['Ҳама','Алмос','Ваучер','Level Up'],L=pl().filter(function(p){return S.cat=='Ҳама'||p.c==S.cat});
+return '<div class="hero"><h3>Free Fire СНГ</h3><p>Алмос ба ID · 1–5 дақиқа</p><button class="btn" onclick="S.cat=\'Алмос\';r()">Харидан</button></div><div class="chips">'+cats.map(function(c){return '<button class="chip'+(c==S.cat?' on':'')+'" onclick="S.cat=\''+c+'\';r()">'+c+'</button>'}).join('')+'</div><div class="grid">'+(L.map(card).join('')||'<div style="color:var(--mute);grid-column:1/3">Маҳсулот ҳоло нест.</div>')+'</div><div class="box" style="margin-top:16px"><b>Донат ба ID — бе парол</b><br><span style="color:var(--mute)">Мо танҳо ID-и бозиро истифода мебарем. Агар донат нарасад, пул ба баланси шумо бармегардад.</span></div>'},
+cart:function(){var tot=0,rows=S.cart.map(function(k){var p=S.prods[k];if(!p)return '';tot+=p.p;return '<div class="ord"><span>'+esc(p.n)+' '+esc(p.u)+'</span><b>'+f(p.p)+'</b></div>'}).join('');
+return '<h2>Сабад</h2><div class="box">'+(rows||'<span style="color:var(--mute)">Сабад холӣ аст. Маҳсулот интихоб кунед.</span>')+'<p><b>Ҷамъ: '+f(tot)+'</b></p><input id="gid" inputmode="numeric" placeholder="ID-и бозии Free Fire"><button class="btn" style="width:100%;margin-top:8px" onclick="buy()">Пардохт кардан</button><button class="btn s" style="width:100%;margin-top:8px" onclick="S.cart=[];r()">Холӣ кардан</button></div>'},
+det:function(){var p=S.prods[S.sel];if(!p)return V.shop();var after=S.bal-p.p,R=rec();
+return '<button class="back" onclick="go(\'shop\')">‹ Бозгашт</button><div class="hero" style="text-align:center"><div style="font-size:54px">💎</div><div style="font-size:46px;font-weight:800">'+esc(p.n)+'</div><div>'+esc(p.u)+' · Free Fire СНГ</div><div style="display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:8px 20px;margin-top:12px;font-weight:700">'+f(p.p)+'</div></div>'+
+'<div class="steps" id="stp">'+stepsHtml()+'</div>'+
+'<div class="box"><b style="color:var(--mute);font-size:13px;letter-spacing:.5px">ID-И АККАУНТИ FREE FIRE СНГ</b><input id="gid" inputmode="numeric" placeholder="Масалан 1572916350" value="'+esc(S.gid)+'" oninput="gidIn(this)"><small style="color:var(--mute)">ID дар профили бозӣ, зери номи шумо навишта шудааст.</small>'+
+(R.length?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">'+R.map(function(x,i){return '<button class="chip" onclick="pick('+i+')">'+esc(x.id)+(x.name?' · '+esc(x.name):'')+'</button>'}).join('')+'</div>':'')+
+'<div id="nk">'+nkHtml()+'</div></div>'+
+'<button class="btn s" style="width:calc(100% - 32px);margin:0 16px 12px" onclick="add(\''+S.sel+'\')">🛒 Ба сабад</button>'+
+'<div class="box"><div class="ord"><span>Нарх</span><b>'+f(p.p)+'</b></div><div class="ord"><span>Баланси шумо</span><b>'+f(S.bal)+'</b></div><div class="ord" style="border:0"><span>Пас аз харид</span><b style="color:'+(after<0?'var(--bad)':'inherit')+'">'+(after<0?'Кофӣ нест':f(after))+'</b></div></div>'+
+'<div class="box"><b>Хариди бехатар</b><br><span style="color:var(--mute)">Мо танҳо ID-и бозиро истифода мебарем. Агар донат нарасад, пул ба баланси шумо бармегардад.</span></div>'},
+bal:function(){var ok=S.amt>=2,h='<h2>Баланс</h2><div class="big">Баланси шумо<b>'+f(S.bal)+'</b></div>';
+if(!S.conf){h+='<div style="margin:0 16px 8px;color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.5px">① МАБЛАҒРО ИНТИХОБ КУНЕД</div><div class="amts">'+[50,100,200,500].map(function(a){return '<button style="'+(S.amt==a?'background:var(--ac);color:#fff;border-color:var(--ac)':'')+'" onclick="S.amt='+a+';r(1)">'+a+'</button>'}).join('')+'</div><div class="box" style="display:flex;align-items:center;gap:8px;padding:4px 16px"><input id="ca" type="number" inputmode="numeric" min="2" placeholder="Ё маблағи дилхоҳ — аз 2 с" value="'+(S.amt||'')+'" oninput="amtIn(this.value)" style="border:0;margin:0;background:none;outline:0"><span style="color:var(--mute)">сомонӣ</span></div><div style="margin:0 16px 12px;color:var(--mute)">Ҳадди ақал — <b>2 сомонӣ</b></div><button id="go" class="btn" style="width:calc(100% - 32px);margin:0 16px 14px;padding:16px;font-size:17px" onclick="goc()" '+(ok?'':'disabled')+'>'+(ok?'Тасдиқ кардан · '+S.amt+' с 😊':'Маблағро интихоб кунед')+'</button>'}
+else{
+var mr=function(k,sub){var on=S.bank==k;return '<button class="mth'+(on?' on':'')+'" onclick="pickBank(\''+k+'\')"><div class="mi">'+bico(k)+'</div><div class="mt"><b>'+esc(bnm(k))+'</b><small>'+esc(sub)+'</small></div>'+(k=='oth'?'<span class="ar">›</span>':'<span class="rd'+(on?' on':'')+'"></span>')+'</button>'};
+var oth=bc('oth'),onm=oth.map(function(c){return c.b}).filter(function(x,i,a){return a.indexOf(x)==i}).join(', ');
+h+='<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Пардохт <span style="color:var(--mute)">#'+S.pid+'</span></b><button class="chip" onclick="S.conf=0;S.bank=null;S.cardSel=null;r()">‹ Маблағ</button></div>'+
+'<div class="sum"><div class="ord"><span style="color:var(--mute)">Маблағ</span><b>'+S.amt+' с</b></div><div class="ord"><span style="color:var(--mute)">Комиссия</span><b style="color:var(--ok)">0 с</b></div><div class="ord" style="border:0;align-items:center"><b>Ба пардохт</b><b style="font-size:26px">'+S.amt.toFixed(2).replace('.',',')+' с</b></div></div>'+
+'<div class="lbl">ТАРЗИ ПАРДОХТ</div>'+BKL.map(function(k){return mr(k,'Пардохт тавассути барномаи '+BK[k].n)}).join('')+(oth.length?mr('oth',onm):'');
+if(S.bank){var L=bc(S.bank);
+if(!L.length)h+='<div style="color:var(--mute);padding:8px 4px">Барои ин бонк корт ҳоло илова нашудааст.</div>';
+else if(L.length>1&&!S.cardSel)h+='<div class="lbl" style="margin-top:12px">КОРТРО ИНТИХОБ КУНЕД</div>'+L.map(function(c){return '<button class="mth" onclick="S.cardSel=\''+c.k+'\';r(1)"><div class="mt"><b>'+esc(c.n)+'</b><small>'+esc(c.b)+(c.h?' · '+esc(c.h):'')+'</small></div></button>'}).join('');
+}
+h+='</div>';
+var sc=S.cards[S.cardSel];
+if(sc&&S.bank)h+='<div class="box" style="text-align:center"><div style="font-size:36px;font-weight:800">'+S.amt+' TJS</div><div style="font-size:22px;font-weight:800;margin:10px 0 4px;letter-spacing:1px;word-break:break-all">'+esc(sc.n)+'</div><div style="font-weight:700">'+esc(sc.b)+'</div><div style="color:var(--mute);margin-bottom:10px">'+esc(sc.h)+'</div><button class="chip" onclick="cpc(\''+S.cardSel+'\')">Нусха</button>'+(bc(S.bank).length>1?' <button class="chip" onclick="S.cardSel=null;r(1)">Корти дигар</button>':'')+'<input id="cf" type="file" accept="image/*" style="margin-top:12px"><button class="btn" style="width:100%;margin-top:4px" onclick="sendchk()">Чекро фиристед</button></div>'}
+if(S.checks.length)h+='<div class="box"><b>Чекҳои ман</b>'+S.checks.map(function(c){return '<div class="ord"><span>'+f(c.amt)+'<br><small style="color:var(--mute)">'+tm(c.t)+'</small></span>'+stl(c.st)+'</div>'}).join('')+'</div>';
+return h},
+ord:function(){return '<h2>Фармоишҳо</h2><div class="box">'+(S.orders.map(function(o){return '<div class="ord"><span>'+esc(o.title)+'<br><small style="color:var(--mute)">ID: '+esc(o.gid)+(o.name?' · '+esc(o.name):'')+'</small></span><span style="text-align:right"><b>'+f(o.price)+'</b><br><small>'+ost(o.st)+'</small></span></div>'}).join('')||'<span style="color:var(--mute)">Ҳоло фармоиш нест.</span>')+'</div>'},
+prof:function(){var sp=S.orders.reduce(function(a,o){return a+(o.st=='refund'?0:o.price)},0);
+return '<h2>Профил</h2><div class="me"><div class="av">М</div><div><b>Муштарӣ</b><br><span style="color:var(--mute)">Рақами телефон: +'+esc(S.me&&S.me.phone)+'</span></div></div><div class="stats"><div><b>'+S.orders.length+'</b><small>Харидҳо</small></div><div><b>'+Math.round(sp)+'</b><small>Харочот, с</small></div><div><b>0</b><small>Рефералҳо</small></div></div><div class="menu"><div onclick="go(\'rev\')">Отзыв гузоштан<span>›</span></div>'+(SUP_URL?'<div onclick="window.open(SUP_URL)">Навиштан ба дастгирӣ<span>›</span></div>':'')+(TG_URL?'<div onclick="window.open(TG_URL)">Telegram-и мо<span>›</span></div>':'')+'<div onclick="th()">Мавзӯъ<span>Равшан / Торик ›</span></div></div>'},
+msgs:function(){var L=allMsgs();return '<h2>Паёмҳо</h2><div class="box">'+(L.map(function(m,i){return '<div class="'+(i?'sec':'')+'" style="'+(i?'':'padding-bottom:12px;')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(m.p?'Ба шумо':'Almaz_shop_tj')+'</b><small style="color:var(--mute)">'+tm(m.t)+'</small></div><div style="white-space:pre-wrap;margin-top:4px;word-break:break-word">'+esc(m.x)+'</div></div>'}).join('')||'<span style="color:var(--mute)">Паём ҳоло нест.</span>')+'</div>'},
+rev:function(){return '<button class="back" onclick="go(\'prof\')">‹ Профил</button><h2>Отзыв гузоштан</h2><div class="box"><div style="font-size:34px;letter-spacing:4px">'+[1,2,3,4,5].map(function(n){return '<span onclick="S.rx=$(\'rt\').value;S.rt='+n+';r(1)" style="cursor:pointer;color:'+(n<=S.rt?'#f5a623':'var(--line)')+'">★</span>'}).join('')+'</div><textarea id="rt" rows="4" placeholder="Фикри шумо...">'+esc(S.rx)+'</textarea><button class="btn" style="width:100%" onclick="sendrev()">Фиристодан</button></div>'},
+admlogin:function(){return '<button class="back" onclick="go(\'shop\')">‹ Дӯкон</button><h2>Вуруд барои админ</h2><div class="box"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:18px">+992</b><input id="ap1" inputmode="numeric" maxlength="9" placeholder="Рақами телефон" oninput="this.value=this.value.replace(/[^0-9]/g,\'\')"></div><input id="ap2" type="password" placeholder="Парол" autocomplete="off"><button class="btn" style="width:100%;margin-top:6px" onclick="alog()">Даромадан</button></div>'},
+adm:function(){if(!S.adm)return V.admlogin();var at=S.at,pc=pcount(),oc=ocount(),us=Object.keys(A.users).map(function(k){return Object.assign({k:k},A.users[k])}).sort(function(a,b){return(b.t||0)-(a.t||0)});
+var tabs=[['chk','Чекҳо'+(pc?' ('+pc+')':'')],['ord','Харидҳо'+(oc?' ('+oc+')':'')],['cards','Кортҳо'],['prod','Маҳсулот'],['subs','Обуначиён ('+us.length+')'],['rev','Отзывҳо'],['msg','Паём'],['set','Танзимот']];
+var h='<button class="back" onclick="go(\'shop\')">‹ Дӯкон</button><h2>Панели админ</h2><button class="back" onclick="alo()" style="color:var(--bad)">Баромад</button><div class="chips">'+tabs.map(function(x){return '<button class="chip'+(x[0]==at?' on':'')+'" onclick="S.at=\''+x[0]+'\';r(1)">'+x[1]+'</button>'}).join('')+'</div>';
+if(at=='chk'){var pend=A.checks.filter(function(c){return c.st=='new'}),done=A.checks.filter(function(c){return c.st!='new'});
+h+='<div class="box"><b>Чекҳои нав ('+pend.length+')</b>'+(pend.map(function(c){return '<div class="sec"><div class="row2" style="margin-bottom:8px"><button class="btn" style="flex:1;background:var(--ok)" onclick="decide(\''+c.id+'\',\'ok\')">Қабул</button><button class="btn" style="flex:1;background:var(--bad)" onclick="decide(\''+c.id+'\',\'bad\')">Хато</button></div><b>'+f(c.amt)+'</b> · +'+esc(c.phone)+'<br><small style="color:var(--mute)">'+esc(c.bank)+' '+esc(c.cn)+' · '+tm(c.t)+'</small>'+(A.imgs[c.id]&&A.imgs[c.id]!='-'?'<img src="'+A.imgs[c.id]+'" alt="Чек" style="width:100%;border-radius:12px;margin-top:8px">':'<br><button class="chip" style="margin-top:8px" onclick="showimg(\''+c.id+'\')">Расмро нишон додан</button>')+'</div>'}).join('')||'<br><span style="color:var(--mute)">Чеки нав нест.</span>')+'</div><div class="box"><b>Таърих</b>'+(done.slice(0,15).map(function(c){return '<div class="ord"><span>'+f(c.amt)+' · +'+esc(c.phone)+'<br><small style="color:var(--mute)">'+tm(c.t)+'</small></span>'+stl(c.st)+'</div>'}).join('')||'<br><span style="color:var(--mute)">Ҳоло холӣ аст.</span>')+'</div>'}
+if(at=='ord'){var np=A.orders.filter(function(o){return o.st=='new'}),dd=A.orders.filter(function(o){return o.st!='new'&&!o.hid});
+var oc2=function(o,b){return '<div class="sec"><div style="font-size:17px"><b>+'+esc(o.phone)+'</b></div><div>ID: <b>'+esc(o.gid)+'</b> <button class="chip" data-t="'+esc(o.gid)+'" onclick="cpt(this.dataset.t)">Нусха</button></div>'+(o.name?'<div>Ном: '+esc(o.name)+'</div>':'')+'<div>'+esc(o.title)+' · '+f(o.price)+'</div><small style="color:var(--mute)">'+tm(o.t)+'</small>'+(b?'<div class="row2" style="margin-top:8px"><button class="btn" style="flex:1;background:var(--ok)" onclick="fin(\''+o.id+'\')">Иҷро шуд</button><button class="btn" style="flex:1;background:var(--bad)" onclick="refund(\''+o.id+'\')">Баргардонидан</button></div>':'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span>'+ost(o.st)+'</span><button class="chip" onclick="hideOrd(\''+o.id+'\')">Нест кардан</button></div>')+'</div>'};
+h+='<div class="box"><b>Харидҳои нав ('+np.length+')</b>'+(np.map(function(o){return oc2(o,1)}).join('')||'<br><span style="color:var(--mute)">Хариди нав нест.</span>')+'</div><div class="box"><b>Таърих</b>'+(dd.slice(0,30).map(function(o){return oc2(o,0)}).join('')||'<br><span style="color:var(--mute)">Ҳоло холӣ аст.</span>')+'</div>'}
+if(at=='cards'){var cb=S.cb;
+h+='<div class="box"><b>Корт илова кардан</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px">'+BKL.concat(['oth']).map(function(k){return '<button class="mth'+(cb==k?' on':'')+'" style="margin:0" onclick="S.cb=\''+k+'\';r(1)"><div class="mi">'+bico(k)+'</div><div class="mt"><b>'+(k=='oth'?'Корти нав':BK[k].n)+'</b></div></button>'}).join('')+'</div>'+
+(cb?'<div class="lbl" style="margin-top:10px">'+(cb=='oth'?'КОРТИ НАВ':esc(bnm(cb)).toUpperCase())+'</div>'+(cb=='oth'?'<input id="cbn" placeholder="Номи бонк (масалан Амонатбонк)">':'')+'<input id="cn" inputmode="numeric" placeholder="Рақами корт"><input id="ch" placeholder="Номи соҳиби корт"><button class="btn" style="width:100%" onclick="addc()">Илова кардан</button>':'<div style="color:var(--mute);padding:6px 2px">Бонкро интихоб кунед, баъд рақами корт ва номи соҳибашро нависед.</div>')+'</div>';
+BKL.concat(['oth']).forEach(function(k){var L=bc(k);h+='<div class="box"><div style="display:flex;align-items:center;gap:10px"><div class="mi" style="width:40px;height:40px">'+bico(k)+'</div><b>'+esc(bnm(k))+' ('+L.length+')</b></div>'+(L.map(function(c){return '<div class="ord" style="align-items:center"><span><b>'+esc(c.n)+'</b><br><small style="color:var(--mute)">'+(k=='oth'?esc(c.b)+' · ':'')+esc(c.h)+'</small></span><button class="chip" onclick="delc(\''+c.k+'\')">Нест кардан</button></div>'}).join('')||'<div style="color:var(--mute);padding-top:8px">Корт ҳоло нест.</div>')+'</div>'})}
+if(at=='prod'){h+='<div class="box"><b>Нархи маҳсулотҳо</b>'+pl().map(function(p){return '<div class="ord" style="align-items:center"><span>'+esc(p.n)+' '+esc(p.u)+'</span><span style="white-space:nowrap"><input style="width:84px;display:inline-block;margin:0" type="number" step="0.5" value="'+p.p+'" onchange="setpr(\''+p.k+'\',this.value)"> с <button class="chip" onclick="delp(\''+p.k+'\')">✕</button></span></div>'}).join('')+'</div><div class="box"><b>Маҳсулоти нав</b><input id="an" placeholder="Ном (масалан 520)"><input id="ap" type="number" placeholder="Нарх, сомонӣ"><select id="ac"><option>Алмос</option><option>Ваучер</option><option>Level Up</option></select><button class="btn" style="width:100%" onclick="addp()">Илова кардан</button></div>'}
+if(at=='subs'){var sum=us.reduce(function(a,s){return a+(+s.bal||0)},0);h+='<div class="stats"><div><b>'+us.length+'</b><small>Обуначӣ</small></div><div><b>'+Math.round(sum)+'</b><small>Ҷамъи баланс, с</small></div><div><b>'+A.orders.length+'</b><small>Фармоиш</small></div></div><div class="box">'+(us.map(function(s){return '<div class="ord" style="flex-wrap:wrap"><span><b>+'+esc(s.phone)+'</b><br><small style="color:var(--mute)">'+tm(s.t)+'</small></span><b>'+f(s.bal)+'</b><span style="width:100%"><input id="sb'+s.k+'" type="number" placeholder="Баланси нав" style="width:55%;display:inline-block;margin:0"> <button class="chip" onclick="setbal(\''+s.k+'\',$(\'sb'+s.k+'\').value)">Иваз кардан</button> <button class="chip" onclick="S.mt=\''+s.k+'\';S.at=\'msg\';r(1)">✉ Паём</button></span></div>'}).join('')||'<span style="color:var(--mute)">Ҳоло ягон обуначӣ нест.</span>')+'</div>'}
+if(at=='msg'){var T=S.mt||'all',tu=T=='all'?null:A.users[T],nu=Object.keys(A.users).length;
+h+='<div class="box"><b>Паём фиристодан</b><div class="lbl" style="margin-top:10px">БА КӢ?</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="chip'+(T=='all'?' on':'')+'" onclick="S.mt=\'all\';r(1)">Ба ҳама ('+nu+')</button>'+(tu?'<button class="chip on">+'+esc(tu.phone)+'</button>':'')+'<button class="chip" onclick="S.at=\'subs\';r(1)">Муштарӣ интихоб кардан</button></div><textarea id="mtx" rows="4" maxlength="1000" placeholder="Матни паём..."></textarea><button class="btn" style="width:100%" onclick="sendMsg()">Фиристодан'+(T=='all'?' ба ҳама':'')+'</button></div>'+
+'<div class="box"><b>Паёмҳои умумии фиристодашуда ('+A.msgs.length+')</b>'+(A.msgs.map(function(m){return '<div class="sec"><small style="color:var(--mute)">'+tm(m.t)+'</small><div style="white-space:pre-wrap;word-break:break-word">'+esc(m.x)+'</div><button class="chip" style="margin-top:6px" onclick="delMsg(\''+m.id+'\')">Нест кардан</button></div>'}).join('')||'<br><span style="color:var(--mute)">Ҳоло холӣ аст.</span>')+'</div>'}
+if(at=='set'){var nk=A.nick||{on:1,ep:'ff-global',key:''};
+h+='<div class="box"><b>Ранги сайт</b><p style="color:var(--mute);margin:6px 0 10px">Ранг барои ҳамаи муштариён дарҳол иваз мешавад.</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+Object.keys(PAL).map(function(k){var p=PAL[k];return '<button class="chip'+(S.pal==k?' on':'')+'" onclick="setTheme(\''+k+'\')"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:hsl('+p.h+','+p.s+'%,'+p.l+'%)"></span>'+p.n+'</button>'}).join('')+'</div></div>'+
+'<div class="box"><b>Номи бозингар аз рӯи ID</b><p style="color:var(--mute);margin:6px 0">Калиди Neferbyte-ро ворид кунед. Муштарӣ ID менависад ва ном худкор меояд.</p><select id="nep"><option value="ff-global"'+(nk.ep=='ff-global'?' selected':'')+'>Free Fire Global (ff-global)</option><option value="free-fire"'+(nk.ep=='free-fire'?' selected':'')+'>Free Fire (free-fire)</option></select><input id="nky" type="password" placeholder="Калиди API" value="'+esc(nk.key||'')+'" autocomplete="off"><select id="non"><option value="1"'+(nk.on?' selected':'')+'>Фаъол</option><option value="0"'+(nk.on?'':' selected')+'>Хомӯш</option></select><button class="btn" style="width:100%" onclick="saveNick()">Сабт кардан</button>'+
+'<div class="lbl" style="margin-top:14px">САНҶИШИ API</div><input id="ntid" inputmode="numeric" placeholder="ID барои санҷиш"><button class="btn s" style="width:100%" onclick="testNick()">Санҷиш</button><div id="ntr" style="margin-top:8px;color:var(--mute);word-break:break-word"></div></div>'}
+if(at=='rev'){h+='<div class="box"><b>Отзывҳо ('+A.reviews.length+')</b>'+(A.reviews.map(function(v){return '<div class="sec"><b>+'+esc(v.ph)+'</b> <span style="color:#f5a623">'+'★'.repeat(Math.max(0,Math.min(5,+v.r||0)))+'</span><br>'+esc(v.x)+'<br><small style="color:var(--mute)">'+tm(v.t)+'</small></div>'}).join('')||'<br><span style="color:var(--mute)">Отзыв нест.</span>')+'</div>'}
+return h}};
+
+function setup(){return '<div class="box" style="margin-top:30px"><h2 style="margin:0 0 8px">Танзим лозим</h2><p style="color:var(--mute)">'+(typeof firebase==='undefined'?'Firebase бор нашуд. Интернетро санҷед.':'Дар болои файл <b>FBC</b> (танзимоти Firebase) пур нашудааст.')+'</p></div>'}
+function r(keep){
+if(!fbok){$('nav').innerHTML='';$('v').innerHTML=setup();return}
+var adminTab=S.tab=='adm'||S.tab=='admlogin';
+if(!adminTab){
+if(!S.ready){$('nav').innerHTML='';$('hid').textContent='';$('v').innerHTML='<div class="box" style="margin-top:40px;text-align:center;color:var(--mute)">'+esc(S.err||'Бор шуда истодааст...')+'</div>';return}
+if(S.needReg)return reg()}
+$('hid').textContent=S.me?'● +'+S.me.phone:'';
+$('v').innerHTML=V[S.tab]?V[S.tab]():V.shop();
+$('hb').textContent=f(S.bal)+' +';
+if(S.tab=='msgs'&&!adminTab)markSeen();else dotUp();
+if(!S.welcomed&&!adminTab&&S.ready&&S.me)welcome();
+var T=[['shop','🏠','Дӯкон'],['bal','💳','Баланс'],['ord','📋','Фармоишҳо'],['prof','👤','Профил'],['cart','🛒','Сабад'+(S.cart.length?' ('+S.cart.length+')':'')]];
+if(S.adm)T.push(['adm','🛠','Админ'+((pcount()+ocount())?' ('+(pcount()+ocount())+')':'')]);
+$('nav').innerHTML=T.map(function(x){var on=S.tab==x[0];return '<button class="'+(on?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('');
+if(!keep)window.scrollTo(0,0)}
+
+if(location.hash=='#adm-69a658558897'){S.tab='admlogin';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(fbok){try{initFB()}catch(e){fbok=false;console.error(e)}}
+r();
+</script>
+</body>
+</html>
