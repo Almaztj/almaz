@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Almaz_shop_tj</title>
+<title>Almaz_shop_tj — Алмоси Free Fire бо ID | Тоҷикистон</title>
+<meta name="description" content="💎 Алмоси Free Fire бо ID — бе парол! ⚡ Расонидан дар 1–5 дақиқа · Нархи арзон · Пардохт: Dc, Alif, Эсхата. Ҳозир фармоиш диҳед!">
+<meta name="keywords" content="almaz shop tj, almaz_shop_tj, алмос free fire, донат free fire тоҷикистон, алмоси фрифайр, free fire diamonds tajikistan, донат бо ID">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="canonical" href="https://arzonalmaztj.netlify.app/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="tg_TJ">
+<meta property="og:title" content="Almaz_shop_tj — Алмоси Free Fire бо ID"><meta property="og:description" content="💎 Алмоси Free Fire бо ID — бе парол! ⚡ Расонидан дар 1–5 дақиқа · Нархи арзон · Пардохт: Dc, Alif, Эсхата. Ҳозир фармоиш диҳед!">
+<meta property="og:url" content="https://arzonalmaztj.netlify.app/"><meta name="theme-color" content="#e11d2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Almaz_shop_tj","alternateName":["Almaz shop tj","Алмаз шоп тҷ"],"url":"https://arzonalmaztj.netlify.app/","inLanguage":"tg"}</script>
 <style>
 :root{--bg:#fff7f6;--card:#fff;--card2:#fff;--ink:#2a1214;--mute:#8a6a6c;--ac:#e11d2e;--ac2:#ff5a4d;--dk:#9d0f1c;--line:#f1d9d7;--pill:#ffe6e3;--ok:#16a36a;--bad:#e11d2e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150506;--card:#241012;--card2:#2e1417;--ink:#fbeaea;--mute:#b58f91;--line:#3a1a1d;--pill:#3a1519;color-scheme:dark}}
@@ -76,7 +84,7 @@ nav i{display:block;font-style:normal;font-size:20px}
 .lbl{color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.5px;margin:6px 4px 8px}
 </style>
 </head>
-<body>
+<body><noscript><h1>Almaz_shop_tj — алмоси Free Fire бо ID</h1><p>Харидани алмос ва ваучер барои Free Fire СНГ бе парол. Пардохт: Dc, Alif, Эсхата. Telegram: @Alimaz_tj_bot, канал: @Alimaz_tj.</p></noscript>
 <header>
 <div class="logo" onclick="lg()">💎</div>
 <div class="brand"><b>Almaz_shop_tj</b><small id="hid"></small></div>
@@ -280,7 +288,7 @@ function decide(id,st){var c=A.checks.find(function(x){return x.id==id});if(!c||
 db2.ref('checks/'+id+'/st').transaction(function(cur){return cur==='new'?st:undefined}).then(function(res){
 if(!res.committed)return;
 if(st=='ok')return db2.ref('users/'+c.uid+'/bal').transaction(function(v){return +((+v||0)+c.amt).toFixed(2)})}).then(function(){toast(st=='ok'?'Қабул шуд: +'+c.amt+' с':'Чек рад карда шуд')}).catch(fail).then(function(){delete LOCK[id]})}
-function fin(id){db2.ref('orders/'+id+'/st').transaction(function(c){return c==='new'?'done':undefined}).then(function(r){toast('Иҷро шуд');if(r&&r.committed){ann({type:'done',id:id},auth2);var o=A.orders.find(function(x){return x.id==id});if(o&&o.uid)db2.ref('inbox/'+o.uid).push({x:'Муштарии азиз! 🌟\n\nХариди шумо ('+o.title+') бомуваффақият иҷро шуд. Ташаккури самимӣ, ки моро интихоб кардед 💎\n\nАгар аз хизмат розӣ бошед, лутфан отзыв ва баҳо гузоред. Фикри шумо барои мо хеле муҳим аст ва ба дигар муштариён кумак мекунад. 🙏',t:TS,o:id,k:'rv'})}}).catch(fail)}
+function fin(id){db2.ref('orders/'+id+'/st').transaction(function(c){return c==='new'?'done':undefined}).then(function(r){toast('Иҷро шуд');if(r&&r.committed){ann({type:'done',id:id},auth2);var o=A.orders.find(function(x){return x.id==id});var L=o?A.orders.filter(function(x){return x.uid==o.uid&&(x.st=='done'||x.id==id)}):[];var sm=L.reduce(function(q,x){return q+(+x.price||0)},0);if(o&&o.uid)db2.ref('inbox/'+o.uid).push({ti:o.title,nm:o.name||'',pr:o.price,cnt:L.length,sum:+sm.toFixed(2),x:'Муштарии азиз! 🌟\n\nХариди шумо ('+o.title+') бомуваффақият иҷро шуд. Ташаккури самимӣ, ки моро интихоб кардед 💎\n\nАгар аз хизмат розӣ бошед, лутфан отзыв ва баҳо гузоред. Фикри шумо барои мо хеле муҳим аст ва ба дигар муштариён кумак мекунад. 🙏',t:TS,o:id,k:'rv'})}}).catch(fail)}
 function refund(id){var o=A.orders.find(function(x){return x.id==id});if(!o||o.st!='new'||LOCK[id])return;LOCK[id]=1;
 db2.ref('orders/'+id+'/st').transaction(function(c){return c==='new'?'refund':undefined}).then(function(res){
 if(!res.committed)return;return db2.ref('users/'+o.uid+'/bal').transaction(function(v){return +((+v||0)+o.price).toFixed(2)})}).then(function(){toast('Пул баргардонида шуд')}).catch(fail).then(function(){delete LOCK[id]})}
