@@ -369,7 +369,7 @@ setTimeout(function(){document.removeEventListener('visibilitychange',vis);if(!g
 window.open(a.i?'https://apps.apple.com/app/id'+a.i:'https://play.google.com/store/apps/details?id='+a.p,'_blank')}
 function cfSel(el){var f0=el.files&&el.files[0],n=$('cfn');if(n)n.textContent=f0?'✓ '+f0.name:'Чекро замима кунед';var d=n&&n.parentNode;if(d)d.className='drop'+(f0?' has':'')}
 function openDc(){var c=S.cards[S.cardSel];if(!c)return toast('Кортро интихоб кунед');var d=String(c.n||'').replace(/\D/g,'');if(d.length<12)return toast('Рақами корт нодуруст аст');
-var u='https://pay.dc.tj/?a='+d+'&s='+(+S.amt).toFixed(2)+'&c=';if(!window.open(u,'_blank'))location.href=u}
+var u='https://pay.dc.tj/?a='+d+'&s='+(+S.amt).toFixed(2)+'&c=&f1=133';if(!window.open(u,'_blank'))location.href=u}
 function supSave(){var o={tg:normLink('tg',$('stg').value),wa:normLink('wa',$('swa').value),ig:normLink('ig',$('sig').value)};
 db2.ref('settings/support').set(o).then(function(){toast('Захира шуд ✓')}).catch(fail)}
 function supOpen(k){if(!k)return toast('Ҳоло холӣ аст');window.open(k,'_blank')}
