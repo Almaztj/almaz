@@ -14,10 +14,10 @@ async function adminToken() {
   if (tok && Date.now() < tokExp) return tok;
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ email: ADMIN_EMAIL, password: process.env.ADMIN_PASS, returnSecureToken: true })
+    body: JSON.stringify({ email: ADMIN_EMAIL, password: String(process.env.ADMIN_PASS || '').trim(), returnSecureToken: true })
   });
-  if (!r.ok) throw new Error('admin login failed ' + r.status);
-  const j = await r.json(); tok = j.idToken; tokExp = Date.now() + 50 * 60e3; return tok;
+  const j = await r.json();
+  if (!r.ok) throw new Error('admin login failed: ' + ((j.error && j.error.message) || r.status)); tok = j.idToken; tokExp = Date.now() + 50 * 60e3; return tok;
 }
 const url = (p, t, q = '') => `${DB}/${p}.json?auth=${encodeURIComponent(t)}${q}`;
 // транзаксияи оддӣ бо ETag: fn(val) -> арзиши нав ё undefined
