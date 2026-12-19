@@ -414,7 +414,8 @@ tot=+tot.toFixed(2);
 if(!tot)return Promise.reject({message:'Сабад холӣ аст'});
 if(tot>S.bal)return Promise.reject({message:'Баланс кофӣ нест',nb:1});
 u['users/'+S.uid+'/bal']=+(S.bal-tot).toFixed(2);
-mkOrders.ids=ids;return db.ref().update(u).then(function(){return tot})}
+mkOrders.ids=ids;return db.ref().update(u).then(function(){ids.forEach(function(i){nt({type:'order',id:i})});return tot})}
+function nt(o){try{auth.currentUser.getIdToken().then(function(t){o.token=t;fetch('/.netlify/functions/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).catch(function(){})}).catch(function(){})}catch(e){}}
 function ann(o,au){try{(au||auth).currentUser.getIdToken().then(function(t){o.token=t;fetch('/.netlify/functions/announce',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).catch(function(){})}).catch(function(){})}catch(e){}}
 function buyNow(){var p=S.prods[S.sel];if(!p)return;if(!rdy())return toast('Аввал ID-ро санҷед');var nm=S.chk.st=='ok'?S.chk.name:'';
 mkOrders([S.sel],S.gid,nm).then(function(t){saveRec(S.gid,nm);S.chk=null;S.gid='';toast('Харид анҷом ёфт: −'+f(t));go('ord');var oi=(mkOrders.ids||[])[0];if(oi)setTimeout(function(){openRc(oi)},350)}).catch(function(e){if(e.nb){toast('Баланс кофӣ нест. Пур кунед');go('bal')}else fail(e)})}
@@ -483,7 +484,7 @@ fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,80
 var id=db.ref('checks').push().key,u={};
 u['checks/'+id]={uid:S.uid,phone:S.me.phone,amt:amt,bank:card.b||'',cn:card.n||'',st:'new',t:TS};
 u['checkImgs/'+id]=c.toDataURL('image/jpeg',0.7);
-db.ref().update(u).then(function(){S.amt=0;S.conf=0;S.cardSel=null;S.bank=null;toast('Чек фиристода шуд. Интизор шавед');r()}).catch(fail)};
+db.ref().update(u).then(function(){nt({type:'check',id:id,img:u['checkImgs/'+id]});S.amt=0;S.conf=0;S.cardSel=null;S.bank=null;toast('Чек фиристода шуд. Интизор шавед');r()}).catch(fail)};
 im.onerror=function(){toast('Расм кушода нашуд')};im.src=fr.result};
 fr.readAsDataURL(inp.files[0])}
 function stl(s){return s=='ok'?'<b style="color:var(--ok)">Қабул шуд</b>':s=='bad'?'<b style="color:var(--bad)">Хато</b>':'<span style="color:var(--mute)">Дар интизорӣ</span>'}
