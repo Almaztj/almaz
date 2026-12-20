@@ -1,4 +1,4 @@
-// Боти муштариён (@Alimaz_tj_bot): /start, санҷиши обуна, меню, нархнома аз сайт.
+// Боти муштариён: /start, санҷиши обуна, меню, нархнома аз сайт.
 const DB = 'https://almaz-shop-tj-2026-default-rtdb.firebaseio.com';
 const SITE = 'https://arzonalmaztj.netlify.app';
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
