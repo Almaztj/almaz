@@ -1,6 +1,6 @@
 // Боти муштариён: /start, санҷиши обуна, меню, нархнома аз сайт.
 const DB = 'https://almaz-shop-tj-2026-default-rtdb.firebaseio.com';
-const SITE = 'https://arzonalmaztj.netlify.app';
+const SITE = 'https://almaz-ff-shop-ddmn.netlify.app';
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const fmt = n => (Math.round(n * 100) / 100).toString();
 const tg = (m, body) => fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json()).catch(() => ({}));
