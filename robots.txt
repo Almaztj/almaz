@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /.netlify/
-Sitemap: https://arzonalmaztj.netlify.app/sitemap.xml
+Sitemap: https://almaz-ff-shop-ddmn.netlify.app/sitemap.xml
