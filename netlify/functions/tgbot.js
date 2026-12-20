@@ -68,6 +68,10 @@ export default async (req) => {
   try {
     const q = u.callback_query;
     if (q) {
+      if (/^(ck|od):/.test(String(q.data || ''))) { // тугмаҳои админ -> tgwebhook
+        await fetch(new URL(req.url).origin + '/.netlify/functions/tgwebhook', { method: 'POST', headers: { 'content-type': 'application/json', 'x-telegram-bot-api-secret-token': SEC }, body: JSON.stringify(u) });
+        return ok;
+      }
       if (q.data === 'sub') {
         if (await subscribed(q.from.id)) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Ташаккур! ✅' }); await welcome(q.message.chat.id); }
         else await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Ҳанӯз обуна нашудаед ❗', show_alert: true });
