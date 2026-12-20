@@ -19,7 +19,7 @@ const mine = async (col, uid, token) => {
 
 export default async (req) => {
   if (req.method !== 'POST') return out({ error: 'post only' }, 405);
-  const BOT = process.env.TG_BOT_TOKEN, ADM = process.env.TG_ADMIN_ID;
+  const BOT = process.env.TG_ADMIN_BOT, ADM = process.env.TG_ADMIN_ID;
   if (!BOT || !ADM) return out({ error: 'not configured' }, 500);
   let b; try { b = await req.json(); } catch (e) { return out({ error: 'bad json' }, 400); }
   const token = String(b.token || ''), uid = claims(token).user_id || '';

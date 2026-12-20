@@ -34,7 +34,7 @@ async function cas(path, t, fn) {
   throw new Error('conflict ' + path);
 }
 const getj = async (path, t, q) => { const r = await fetch(url(path, t, q)); if (!r.ok) throw new Error('read ' + path + ' ' + r.status); return r.json(); };
-const tg = (m, body) => fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+const tg = (m, body, tokenName = 'TG_ADMIN_BOT') => fetch(`https://api.telegram.org/bot${process.env[tokenName]}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
 async function handle(d, t) {
   const [kind, act, id] = d.split(':');
@@ -68,7 +68,7 @@ async function handle(d, t) {
       if (process.env.TG_CHAT_ID) {
         let text = `✅ <b>ХАРИД ИҶРО ШУД!</b>\n\n👤 Мизоҷ: ${esc(o.name || 'Мизоҷ')}\n💎 Харид: ${esc(o.title)} (${fmt(o.price)} TJS)\n📊 Харидҳои умумӣ: ${L.length} маротиба\n💰 Маблағи умумии сарфшуда: ${fmt(sum)} TJS\n📅 Сана: ${when()}`;
         if (process.env.TG_FOOTER) text += '\n\n🤖 ' + esc(process.env.TG_FOOTER);
-        await tg('sendMessage', { chat_id: process.env.TG_CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true });
+        await tg('sendMessage', { chat_id: process.env.TG_CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true }, 'TG_BOT_TOKEN');
       }
     } catch (e) { console.error('post-done failed', e.message); }
     return { msg: 'Иҷро шуд', label: '✅ Иҷро шуд' };
@@ -79,7 +79,7 @@ async function handle(d, t) {
 export default async (req) => {
   const ok = new Response('ok');
   const SEC = process.env.TG_WH_SECRET, ADM = process.env.TG_ADMIN_ID;
-  if (!SEC || !ADM || !process.env.ADMIN_PASS || !process.env.TG_BOT_TOKEN) return new Response('not configured', { status: 500 });
+  if (!SEC || !ADM || !process.env.ADMIN_PASS || !process.env.TG_ADMIN_BOT) return new Response('not configured', { status: 500 });
   if (req.headers.get('x-telegram-bot-api-secret-token') !== SEC) return new Response('forbidden', { status: 403 });
   let u; try { u = await req.json(); } catch (e) { return ok; }
   const q = u && u.callback_query;
