@@ -36,6 +36,14 @@ async function cas(path, t, fn) {
 const getj = async (path, t, q) => { const r = await fetch(url(path, t, q)); if (!r.ok) throw new Error('read ' + path + ' ' + r.status); return r.json(); };
 const tg = (m, body, tokenName = 'TG_ADMIN_BOT') => fetch(`https://api.telegram.org/bot${process.env[tokenName]}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
+// хабар ба муштарӣ дар бот (агар ҳисобаш пайваст бошад)
+async function tell(uid, text, t) {
+  try {
+    const id = await getj('tgby/' + uid, t);
+    if (id) await tg('sendMessage', { chat_id: id, text, parse_mode: 'HTML' }, 'TG_BOT_TOKEN');
+  } catch (e) { console.error('tell failed', e.message); }
+}
+
 async function handle(d, t) {
   const [kind, act, id] = d.split(':');
   if (kind === 'ck') {
@@ -44,6 +52,7 @@ async function handle(d, t) {
     const res = await cas(`checks/${id}/st`, t, cur => cur === 'new' ? (act === 'ok' ? 'ok' : 'bad') : undefined);
     if (!res.committed) return { msg: 'Аллакай коркард шудааст', label: res.val === 'ok' ? '✅ Қабул шуд' : '❌ Хато' };
     if (act === 'ok') await cas(`users/${c.uid}/bal`, t, v => +(((+v || 0) + c.amt)).toFixed(2));
+    if (act === 'ok') await tell(c.uid, `✅ Баланс пур шуд: <b>+${fmt(c.amt)} сомонӣ</b>. Харид кунед 💎`, t); else await tell(c.uid, '❌ Чеки шумо қабул нашуд. Санҷед ва боз фиристед, ё бо админ тамос гиред.', t);
     return act === 'ok' ? { msg: `Қабул шуд: +${fmt(c.amt)} с`, label: `✅ Қабул шуд (+${fmt(c.amt)} с)` } : { msg: 'Чек рад карда шуд', label: '❌ Хато (рад карда шуд)' };
   }
   if (kind === 'od') {
@@ -54,6 +63,7 @@ async function handle(d, t) {
     if (!res.committed) return { msg: 'Аллакай коркард шудааст', label: res.val === 'done' ? '✅ Иҷро шуд' : '↩️ Баргардонида шуд' };
     if (to === 'refund') {
       await cas(`users/${o.uid}/bal`, t, v => +(((+v || 0) + o.price)).toFixed(2));
+      await tell(o.uid, `↩️ Фармоиши «${esc(o.title)}» баргардонида шуд: <b>+${fmt(o.price)} сомонӣ</b> ба баланс.`, t);
       return { msg: 'Пул баргардонида шуд', label: `↩️ Баргардонида шуд (+${fmt(o.price)} с)` };
     }
     // иҷро шуд: паёми отзыв ба муштарӣ + хабар ба канал (мисли панели админ)
@@ -71,6 +81,7 @@ async function handle(d, t) {
         await tg('sendMessage', { chat_id: process.env.TG_CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true }, 'TG_BOT_TOKEN');
       }
     } catch (e) { console.error('post-done failed', e.message); }
+    await tell(o.uid, `✅ Фармоиши шумо иҷро шуд: <b>${esc(o.title)}</b> 💎\nАлмос ба ID-и <code>${esc(o.gid)}</code> расид. Ташаккур!`, t);
     return { msg: 'Иҷро шуд', label: '✅ Иҷро шуд' };
   }
   return { msg: 'Амал номаълум', label: '' };
