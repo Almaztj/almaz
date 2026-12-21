@@ -44,6 +44,20 @@ async function tell(uid, text, t) {
   } catch (e) { console.error('tell failed', e.message); }
 }
 
+// бонуси реферал: баъди аввалин харидии иҷрошудаи дӯсти даъватшуда
+async function refReward(o, t) {
+  try {
+    const tgid = await getj('tgby/' + o.uid, t); if (!tgid) return;
+    const r = await getj('tgref/' + tgid, t); if (!r || r.paid) return;
+    const c = (await getj('tgcfg', t)) || {}, bonus = +c.ref || 0; if (!c.ref_on || !(bonus > 0)) return;
+    const L = await getj('tglink/' + r.by, t); if (!L) return;
+    const res = await cas(`tgref/${tgid}/paid`, t, cur => cur ? undefined : true); if (!res.committed) return;
+    await cas(`users/${L.uid}/bal`, t, v => +(((+v || 0) + bonus)).toFixed(2));
+    await fetch(url(`tgref/${tgid}/amt`, t), { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(bonus) });
+    await tg('sendMessage', { chat_id: r.by, text: `🎁 Дӯсти шумо аввалин харидашро анҷом дод!\n<b>+${fmt(bonus)} сомонӣ</b> ба баланси шумо илова шуд. Ташаккур!`, parse_mode: 'HTML' }, 'TG_BOT_TOKEN');
+  } catch (e) { console.error('ref reward failed', e.message); }
+}
+
 async function handle(d, t) {
   const [kind, act, id] = d.split(':');
   if (kind === 'ck') {
@@ -82,6 +96,7 @@ async function handle(d, t) {
       }
     } catch (e) { console.error('post-done failed', e.message); }
     await tell(o.uid, `✅ Фармоиши шумо иҷро шуд: <b>${esc(o.title)}</b> 💎\nАлмос ба ID-и <code>${esc(o.gid)}</code> расид. Ташаккур!`, t);
+    await refReward(o, t);
     return { msg: 'Иҷро шуд', label: '✅ Иҷро шуд' };
   }
   return { msg: 'Амал номаълум', label: '' };

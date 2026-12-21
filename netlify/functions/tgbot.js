@@ -20,12 +20,14 @@ async function dbSet(p, v) { const t = await adminToken(); await fetch(`${DB}/${
 async function dbDel(p) { const t = await adminToken(); await fetch(`${DB}/${p}.json?auth=${encodeURIComponent(t)}`, { method: 'DELETE' }); }
 const isAdm = id => process.env.TG_ADMIN_ID && String(id) === String(process.env.TG_ADMIN_ID);
 const BCB = '📢 Паём ба ҳама';
-async function regUser(id) { try { await dbSet('tgusers/' + id, 1); } catch (e) { console.error('reg', e.message); } }
+const ADMB = '🛠 Панели админ';
+const _reg = new Set();
+async function regUser(id) { if (_reg.has(id)) return false; _reg.add(id); try { const ex = await dbGet('tgusers/' + id); if (ex) return false; await dbSet('tgusers/' + id, 1); return true; } catch (e) { console.error('reg', e.message); return false; } }
 async function bcSend(chat, st) {
   const ids = Object.keys((await dbGet('tgusers', '&shallow=true')) || {}).sort();
   let i = st.cursor || 0, sent = st.sent || 0, fail = st.fail || 0; const t0 = Date.now();
   while (i < ids.length && Date.now() - t0 < 7000) {
-    const r = await tg('sendMessage', { chat_id: ids[i], text: st.text, disable_web_page_preview: true });
+    const r = await tg('sendMessage', { chat_id: ids[i], text: st.text, disable_web_page_preview: true, reply_markup: { inline_keyboard: [[{ text: '▶️ Оғоз / Start', callback_data: 'st' }]] } });
     if (r.ok) sent++; else { fail++; if (r.error_code === 403 || r.error_code === 400) await dbDel('tgusers/' + ids[i]).catch(() => {}); }
     i++; await new Promise(r => setTimeout(r, 40));
   }
@@ -68,7 +70,7 @@ async function doLink(m) {
   const uid = Object.keys(found)[0];
   if (!uid) { await say(chat, `❌ Бо рақами <b>+${esc(ph)}</b> дар сайт ҳисоб нест.\nАввал дар сайт сабти ном кунед, баъд бозгашта ин тугмаро пахш кунед.`, [[{ text: '🌐 Сабти ном дар сайт', url: SITE }]]); return; }
   await dbSet('tglink/' + m.from.id, { uid, phone: ph }); await dbSet('tgby/' + uid, m.from.id);
-  await tg('sendMessage', { chat_id: chat, text: '✅ Ҳисоб пайваст шуд!', reply_markup: MENU(m.from.id) });
+  await tg('sendMessage', { chat_id: chat, text: '✅ Ҳисоб пайваст шуд!', reply_markup: await menuFor(m.from.id) });
   await profile(chat, m.from.id);
 }
 const getLink = id => dbGet('tglink/' + id);
@@ -171,9 +173,127 @@ async function shopCb(q) {
   if (d.startsWith('a:')) { const a = +d.slice(2); if (a >= 2) return pickCard(chat, id, a); }
   if (d.startsWith('c:')) { const s = await stGet(id); if (!s || !(s.amt >= 2)) return; const c = await dbGet('cards/' + d.slice(2)); if (c) return showCard(chat, id, s.amt, d.slice(2), c); }
 }
-const B = { buy: '💎 Харидани алмос', price: '📋 Нархнома', adm: '👨‍💻 Тамос бо Админ', rev: '⭐ Отзивҳо', prof: '👤 Профил', top: '💰 Пур кардани баланс' };
-const MENU0 = { keyboard: [[{ text: B.buy }, { text: B.price }], [{ text: B.prof }, { text: B.top }], [{ text: B.adm }, { text: B.rev }]], resize_keyboard: true, is_persistent: true };
-const MENU = id => isAdm(id) ? { ...MENU0, keyboard: [...MENU0.keyboard, [{ text: BCB }]] } : MENU0;
+
+// ================= Панели админ дар бот =================
+const TPL = '🤖 Бот 100% кор мекунад!\n\n💎 Харидани алмос осон ва зуд:\n1️⃣ Тугмаи «Оғоз»-ро пахш кунед (ё /start нависед)\n2️⃣ «💎 Харидани алмос»-ро интихоб кунед\n3️⃣ ID-и бозиро нависед ва харид кунед\n\n⚡ Баланс, чек ва хабарҳо — ҳама дар бот!';
+async function admPanel(chat) {
+  return say(chat, '🛠 <b>Панели админ</b>', [
+    [{ text: '📊 Омор', callback_data: 'adm:stat' }, { text: '⏳ Интизорӣ', callback_data: 'adm:pend' }],
+    [{ text: '📢 Паём ба ҳама', callback_data: 'adm:bc' }, { text: '📺 Каналҳо', callback_data: 'adm:chans' }],
+    [{ text: '🔎 Ҷустуҷӯи муштарӣ', callback_data: 'adm:find' }],
+    [{ text: '🔘 Тугмаҳо', callback_data: 'adm:btns' }, { text: '🎁 Реферал', callback_data: 'adm:ref' }]]);
+}
+async function startBc(chat) {
+  await dbSet('tgstate/bc', { mode: 'wait' });
+  return say(chat, '✍️ Матни паёмро нависед. Ин паём ба ҳамаи муштариёни бот меравад (бо тугмаи «Оғоз»).\nЁ шаблони тайёрро интихоб кунед.\n\nБарои бекор кардан: /cancel', [[{ text: '📣 Тайёр: «Бот 100% кор мекунад»', callback_data: 'bc:tpl' }]]);
+}
+async function bcPreview(chat, text) {
+  await dbSet('tgstate/bc', { mode: 'prev', text: text.slice(0, 3500) });
+  const n = Object.keys((await dbGet('tgusers', '&shallow=true')) || {}).length;
+  return tg('sendMessage', { chat_id: chat, text: `👀 Пешнамоиш:\n\n${text.slice(0, 3500)}\n\n— Гирандагон: ${n}`, reply_markup: { inline_keyboard: [[{ text: '✅ Фиристодан', callback_data: 'bc:go' }, { text: '❌ Бекор', callback_data: 'bc:no' }]] } });
+}
+async function chansView(chat) {
+  const list = await channels();
+  let t = '📺 <b>Каналҳои ҳатмии обуна</b>\n\n'; const kb = [];
+  list.forEach((c, i) => { t += `${i + 1}. ${esc(c.t)} ${c.l ? '— ' + esc(c.l) : ''}${c.db ? '' : ' (аз танзимот)'}\n`; if (c.db) kb.push([{ text: '🗑 ' + c.t, callback_data: 'chan:rm:' + c.k }]); });
+  if (!list.length) t += 'Ҳоло канал нест.\n';
+  kb.push([{ text: '➕ Иловаи канал', callback_data: 'chan:add' }]);
+  return say(chat, t, kb);
+}
+function parseChan(txt) {
+  txt = String(txt).trim();
+  let m = txt.match(/^(-100\d+)\s*(\S*)$/); if (m) return { c: m[1], l: m[2] };
+  m = txt.match(/(?:t\.me\/|@)([A-Za-z]\w{3,})/); if (m) return { c: '@' + m[1], l: 'https://t.me/' + m[1] };
+  return null;
+}
+async function addChan(chat, txt) {
+  const p = parseChan(txt);
+  if (!p) return say(chat, '❌ Намефаҳмам. Нависед: <code>@номи_канал</code> ё пайванди <code>t.me/номи_канал</code>.\nКанали пинҳонӣ: <code>-100123456789 https://t.me/+пайванд</code>');
+  const gc = await tg('getChat', { chat_id: p.c });
+  if (!gc.ok) return say(chat, '❌ Канал ёфт нашуд. Санҷед: номро дуруст нависед ва ботро ба канал админ кунед.');
+  if (!_botId) { const me = await tg('getMe', {}); _botId = me.result && me.result.id; }
+  const bm = await tg('getChatMember', { chat_id: gc.result.id, user_id: _botId });
+  if (!bm.ok || !['administrator', 'creator'].includes(bm.result.status)) return say(chat, '⚠️ Бот дар ин канал админ нест. Аввал ботро дар канал «Administrators» илова кунед, баъд боз кӯшиш кунед.');
+  const l = p.l && /^https?:/.test(p.l) ? p.l : (gc.result.username ? 'https://t.me/' + gc.result.username : '');
+  if (!l) return say(chat, '⚠️ Барои канали пинҳонӣ пайванди даъватро ҳам нависед: <code>-100123456789 https://t.me/+пайванд</code>');
+  await dbPost('tgchans', { c: String(gc.result.id), t: gc.result.title || 'Канал', l });
+  _ch = null; await stDel(chat);
+  await say(chat, `✅ Канал илова шуд: <b>${esc(gc.result.title)}</b>\nАз ин лаҳза муштариён бояд ба он ҳам обуна шаванд.`);
+  return chansView(chat);
+}
+async function adminStat(chat) {
+  const cnt = async p => Object.keys((await dbGet(p, '&shallow=true')) || {}).length;
+  const [us, bu, lk, pc, po] = await Promise.all([cnt('users'), cnt('tgusers'), cnt('tglink'), dbGet('checks', '&orderBy="st"&equalTo="new"'), dbGet('orders', '&orderBy="st"&equalTo="new"')]);
+  return say(chat, `📊 <b>Омор</b>\n\n👥 Дар сайт: <b>${us}</b>\n🤖 Дар бот: <b>${bu}</b>\n🔗 Пайваст (сайт+бот): <b>${lk}</b>\n⏳ Чекҳои интизор: <b>${Object.keys(pc || {}).length}</b>\n🛒 Харидҳои интизор: <b>${Object.keys(po || {}).length}</b>\n📺 Каналҳо: <b>${(await channels()).length}</b>`);
+}
+async function adminPhoto(text, kb, img) {
+  const adm = process.env.TG_ADMIN_ID;
+  if (typeof img === 'string' && /^data:image\/(jpeg|png);base64,/.test(img)) {
+    const fd = new FormData(); fd.append('chat_id', adm); fd.append('caption', text); fd.append('parse_mode', 'HTML'); fd.append('reply_markup', JSON.stringify({ inline_keyboard: kb }));
+    fd.append('photo', new Blob([Buffer.from(img.split(',')[1], 'base64')], { type: 'image/jpeg' }), 'check.jpg');
+    const r = await fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd }); if (r.ok) return;
+  }
+  await adminNote(text, kb);
+}
+async function adminPending(chat) {
+  const [cs, os] = await Promise.all([dbGet('checks', '&orderBy="st"&equalTo="new"&limitToFirst=8'), dbGet('orders', '&orderBy="st"&equalTo="new"&limitToFirst=8')]);
+  const ck = Object.keys(cs || {}), od = Object.keys(os || {});
+  if (!ck.length && !od.length) return say(chat, '✅ Интизорӣ нест. Ҳамааш коркард шудааст.');
+  for (const id of ck) { const c = cs[id]; await adminPhoto(`💳 <b>ЧЕК (интизор)</b>\n\n📱 +${esc(c.phone)}\n💰 <b>${fmt(c.amt)} TJS</b>\n🏦 ${esc(c.bank)} ${esc(c.cn)}`, [[{ text: '✅ Қабул', callback_data: 'ck:ok:' + id }, { text: '❌ Хато', callback_data: 'ck:bad:' + id }]], await dbGet('checkImgs/' + id)); }
+  for (const id of od) { const o = os[id]; await adminNote(`🛒 <b>ХАРИД (интизор)</b>\n\n📱 +${esc(o.phone)}\n💎 <b>${esc(o.title)}</b> (${fmt(o.price)} TJS)\n🎮 ID: <code>${esc(o.gid)}</code>${o.name ? '\n👤 ' + esc(o.name) : ''}`, [[{ text: '✅ Иҷро шуд', callback_data: 'od:done:' + id }, { text: '↩️ Баргардонидан', callback_data: 'od:ref:' + id }]]); }
+}
+async function findCust(chat, txt) {
+  let ph = String(txt).replace(/\D/g, ''); if (ph.length === 9) ph = '992' + ph;
+  if (ph.length !== 12) return say(chat, '❌ Рақамро дуруст нависед (масалан 900123456 ё 992900123456):');
+  const f = (await dbGet('users', `&orderBy="phone"&equalTo="${ph}"`)) || {}, uid = Object.keys(f)[0];
+  await stDel(chat);
+  if (!uid) return say(chat, `Бо рақами +${ph} муштарӣ нест.`);
+  const u = f[uid], od = (await dbGet('orders', `&orderBy="uid"&equalTo="${uid}"`)) || {};
+  const list = Object.values(od).sort((a, b) => (b.t || 0) - (a.t || 0)), tgid = await dbGet('tgby/' + uid);
+  let t = `👤 <b>${esc(u.name || 'Бе ном')}</b>\n📱 +${ph}\n💰 Баланс: <b>${fmt(u.bal || 0)} с</b>\n🤖 Дар бот: ${tgid ? 'ҳа' : 'не'}\n🧾 Харидҳо: ${list.length}\n`;
+  list.slice(0, 5).forEach(o => { t += `• ${esc(o.title)} — ${fmt(o.price)} с (${o.st})\n`; });
+  return say(chat, t);
+}
+async function btnsKb() {
+  const c = await cfg();
+  return BTN.map(([k]) => [{ text: `${visible(c, k) ? '✅' : '🚫'} ${B[k]}`, callback_data: 'tgl:' + k }]);
+}
+async function refAdm(chat) {
+  const c = await cfg();
+  return say(chat, `🎁 <b>Реферал</b>\n\nҲолат: ${c.ref_on ? '✅ фаъол (муштариён мебинанд)' : '🚫 хомӯш'}\nБонус: <b>${fmt(+c.ref || 0)} сомонӣ</b> барои аввалин харидии дӯсти нав.\n${+c.ref > 0 ? '' : '⚠️ Бонус 0 аст: ба касе пул дода намешавад.'}`,
+    [[{ text: c.ref_on ? '🚫 Хомӯш кардан' : '✅ Фаъол кардан', callback_data: 'ref:tgl' }], [{ text: '💰 Бонусро иваз кардан', callback_data: 'ref:set' }]]);
+}
+async function admCb(q) {
+  const chat = q.message.chat.id, d = String(q.data || '');
+  if (d === 'adm:stat') return adminStat(chat);
+  if (d === 'adm:pend') return adminPending(chat);
+  if (d === 'adm:bc') return startBc(chat);
+  if (d === 'adm:chans') return chansView(chat);
+  if (d === 'adm:btns') return say(chat, '🔘 <b>Тугмаҳои бот</b>\n\nПахш кунед, то барои муштариён нишон дода шавад ✅ ё пинҳон 🚫. Шумо (админ) ҳамаро ҳамеша мебинед.', await btnsKb());
+  if (d.startsWith('tgl:')) {
+    const k = d.slice(4), c = await cfg();
+    if (k === 'ref') await dbSet('tgcfg/ref_on', c.ref_on ? null : true); else await dbSet('tgcfg/off/' + k, (c.off && c.off[k]) ? null : true);
+    _cfg = null; await tg('editMessageReplyMarkup', { chat_id: chat, message_id: q.message.message_id, reply_markup: { inline_keyboard: await btnsKb() } }); return;
+  }
+  if (d === 'adm:ref') return refAdm(chat);
+  if (d === 'ref:tgl') { const c = await cfg(); await dbSet('tgcfg/ref_on', c.ref_on ? null : true); _cfg = null; return refAdm(chat); }
+  if (d === 'ref:set') { await stSet(chat, { m: 'refb' }); return say(chat, '💰 Бонусро нависед (сомонӣ), масалан <code>1</code> ё <code>0.5</code>.\n0 = бонус нест.'); }
+  if (d === 'adm:find') { await stSet(chat, { m: 'find' }); return say(chat, '🔎 Рақами телефони муштарӣро нависед:'); }
+  if (d === 'chan:add') { await stSet(chat, { m: 'chan' }); return say(chat, '➕ Канали навро нависед:\n<code>@номи_канал</code> ё <code>t.me/номи_канал</code>\n\n⚠️ Бот бояд дар он канал админ бошад.\nБарои бекор кардан: /cancel'); }
+  if (d.startsWith('chan:rm:')) { await dbDel('tgchans/' + d.slice(8)); _ch = null; await say(chat, '🗑 Канал нест шуд.'); return chansView(chat); }
+}
+const B = { buy: '💎 Харидани алмос', price: '📋 Нархнома', adm: '👨‍💻 Тамос бо Админ', rev: '⭐ Отзивҳо', ref: '🎁 Даъват (бонус)', prof: '👤 Профил', top: '💰 Пур кардани баланс' };
+let _cfg = null, _cfgT = 0;
+async function cfg() { if (_cfg && Date.now() - _cfgT < 20000) return _cfg; _cfg = (await dbGet('tgcfg')) || {}; _cfgT = Date.now(); return _cfg; }
+const BTN = [['buy', 'buy'], ['price', 'price'], ['prof', 'prof'], ['top', 'top'], ['adm', 'adm'], ['rev', 'rev'], ['ref', 'ref']];
+const visible = (c, k) => k === 'ref' ? !!c.ref_on : !(c.off && c.off[k]);
+async function menuFor(id) {
+  const c = await cfg(), adm = isAdm(id);
+  const ks = BTN.map(x => x[0]).filter(k => adm || visible(c, k)), rows = [];
+  for (let i = 0; i < ks.length; i += 2) rows.push(ks.slice(i, i + 2).map(k => ({ text: B[k] })));
+  if (adm) rows.push([{ text: ADMB }]);
+  return { keyboard: rows, resize_keyboard: true, is_persistent: true };
+}
 
 function link(v) { v = String(v || '').trim(); if (!v) return ''; if (/^https?:\/\//.test(v)) return v; return 'https://t.me/' + v.replace(/^@/, ''); }
 async function chanLink() {
@@ -187,25 +307,34 @@ async function supportLink() {
   return SITE;
 }
 // санҷиши обуна: канали асосӣ (+ канали отзивҳо, агар TG_REV_CHAT гузошта шуда бошад)
+let _ch = null, _chT = 0, _botId = null;
+async function channels() {
+  if (_ch && Date.now() - _chT < 60000) return _ch;
+  const d = (await dbGet('tgchans')) || {}, list = [];
+  if (process.env.TG_CHAT_ID) list.push({ k: 'main', c: process.env.TG_CHAT_ID, t: 'Канали мо', l: await chanLink() });
+  if (process.env.TG_REV_CHAT) list.push({ k: 'rev', c: process.env.TG_REV_CHAT, t: 'Канали отзивҳо', l: link(process.env.TG_REV_LINK || process.env.TG_REV_CHAT) });
+  Object.keys(d).forEach(k => list.push({ k, c: d[k].c, t: d[k].t || 'Канал', l: d[k].l, db: 1 }));
+  _ch = list; _chT = Date.now(); return list;
+}
+const _subOk = new Map();
+// санҷиши обуна ба ҲАМАИ каналҳо
 async function subscribed(uid) {
-  const ids = [process.env.TG_CHAT_ID, process.env.TG_REV_CHAT].filter(Boolean);
-  for (const id of ids) {
-    const r = await tg('getChatMember', { chat_id: id, user_id: uid });
-    if (!r.ok) return true; // бот дар канал админ нест -> монеъ намешавем
+  if ((_subOk.get(uid) || 0) > Date.now()) return true;
+  for (const ch of await channels()) {
+    const r = await tg('getChatMember', { chat_id: ch.c, user_id: uid });
+    if (!r.ok) continue; // бот дар канал админ нест -> монеъ намешавем
     if (!['creator', 'administrator', 'member', 'restricted'].includes(r.result.status)) return false;
     if (r.result.status === 'restricted' && r.result.is_member === false) return false;
   }
-  return true;
+  _subOk.set(uid, Date.now() + 600000); return true;
 }
 async function subMsg(chat) {
-  const row = [], cl = await chanLink();
-  if (cl) row.push([{ text: '📢 Канали мо', url: cl }]);
-  if (process.env.TG_REV_LINK) row.push([{ text: '⭐ Канали отзивҳо', url: link(process.env.TG_REV_LINK) }]);
+  const row = (await channels()).filter(c => c.l).map(c => [{ text: '📢 ' + c.t, url: c.l }]);
   row.push([{ text: '✅ Санҷиш', callback_data: 'sub' }]);
-  await tg('sendMessage', { chat_id: chat, text: '👋 Хуш омадед!\n\nБарои истифодаи бот аввал ба каналҳои мо обуна шавед, баъд тугмаи «✅ Санҷиш»-ро пахш кунед.', reply_markup: { inline_keyboard: row } });
+  await tg('sendMessage', { chat_id: chat, text: '👋 Хуш омадед!\n\nБарои истифодаи бот аввал ба ҳамаи каналҳои зер обуна шавед, баъд тугмаи «✅ Санҷиш»-ро пахш кунед.', reply_markup: { inline_keyboard: row } });
 }
 async function welcome(chat, uid) {
-  await tg('sendMessage', { chat_id: chat, text: '💎 <b>Almaz Shop TJ</b>\n\nАлмоси Free Fire бо нархи арзон, зуд ва бехатар.\nАз меню чизи лозимаро интихоб кунед 👇', parse_mode: 'HTML', reply_markup: MENU(uid) });
+  await tg('sendMessage', { chat_id: chat, text: '💎 <b>Almaz Shop TJ</b>\n\nАлмоси Free Fire бо нархи арзон, зуд ва бехатар.\nАз меню чизи лозимаро интихоб кунед 👇', parse_mode: 'HTML', reply_markup: await menuFor(uid) });
 }
 async function prices(chat) {
   let p = {}; try { p = await (await fetch(`${DB}/products.json`)).json() || {}; } catch (e) {}
@@ -217,7 +346,22 @@ async function prices(chat) {
   t += '\n💎 Барои харид тугмаи «Харидани алмос»-ро пахш кунед.';
   await tg('sendMessage', { chat_id: chat, text: t.slice(0, 4000), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: '💎 Харидан дар сайт', url: SITE }]] } });
 }
+async function refView(chat, uid) {
+  if (!(await getLink(uid))) return askLink(chat);
+  if (!_botName) { const me = await tg('getMe', {}); _botName = me.result && me.result.username; }
+  const c = await cfg(), mine = (await dbGet('tgref', `&orderBy="by"&equalTo="${uid}"`)) || {}, L = Object.values(mine);
+  const paid = L.filter(x => x.paid), earned = +paid.reduce((q, x) => q + (+x.amt || 0), 0).toFixed(2);
+  const lk = `https://t.me/${_botName}?start=ref_${uid}`;
+  const t = `🎁 <b>Дӯстонро даъват кунед</b>\n\nПайванди шумо:\n<code>${esc(lk)}</code>\n\n${+c.ref > 0 ? `Барои ҳар дӯсти нав, ки аввалин харидашро анҷом диҳад, шумо <b>${fmt(+c.ref)} сомонӣ</b> ба баланс мегиред.\n\n` : ''}👥 Даъват шуд: <b>${L.length}</b>\n✅ Харид карданд: <b>${paid.length}</b>\n💰 Бонус гирифтед: <b>${fmt(earned)} с</b>`;
+  return say(chat, t, [[{ text: '📤 Фиристодан ба дӯстон', url: `https://t.me/share/url?url=${encodeURIComponent(lk)}&text=${encodeURIComponent('💎 Алмоси Free Fire арзон ва зуд дар Telegram!')}` }]]);
+}
+let _botName = null;
 async function route(chat, uid, text) {
+  const hk = Object.keys(B).find(k => B[k] === text);
+  if (hk && !isAdm(uid) && BTN.some(x => x[0] === hk) && !visible(await cfg(), hk)) return tg('sendMessage', { chat_id: chat, text: 'Ин қисмат ҳоло дастрас нест.', reply_markup: await menuFor(uid) });
+  if (text === B.ref) return refView(chat, uid);
+  if (text === ADMB && isAdm(uid)) return admPanel(chat);
+  if (text === BCB && isAdm(uid)) return startBc(chat);
   if (text === B.buy) return showProducts(chat);
   if (text === B.prof) return profile(chat, uid);
   if (text === B.top) return startTopup(chat, uid);
@@ -243,9 +387,12 @@ export default async (req) => {
         await fetch(new URL(req.url).origin + '/.netlify/functions/tgwebhook', { method: 'POST', headers: { 'content-type': 'application/json', 'x-telegram-bot-api-secret-token': SEC }, body: JSON.stringify(u) });
         return ok;
       }
+      if (/^(adm|chan|tgl|ref):/.test(String(q.data || ''))) { await tg('answerCallbackQuery', { callback_query_id: q.id }); if (isAdm(q.from.id)) await admCb(q); return ok; }
+      if (q.data === 'st') { await tg('answerCallbackQuery', { callback_query_id: q.id }); if (isAdm(q.from.id) || await subscribed(q.from.id)) { await regUser(q.from.id); await welcome(q.message.chat.id, q.from.id); } else await subMsg(q.message.chat.id); return ok; }
       if (/^bc:/.test(String(q.data || ''))) {
         await tg('answerCallbackQuery', { callback_query_id: q.id });
         if (!isAdm(q.from.id)) return ok;
+        if (q.data === 'bc:tpl') { await bcPreview(q.message.chat.id, TPL); return ok; }
         const st = await dbGet('tgstate/bc');
         if (q.data === 'bc:no') { await dbDel('tgstate/bc'); await tg('sendMessage', { chat_id: q.message.chat.id, text: 'Бекор карда шуд.' }); }
         else if (st && st.text && (st.mode === 'prev' || st.mode === 'send')) await bcSend(q.message.chat.id, st);
@@ -261,14 +408,15 @@ export default async (req) => {
     const m = u.message;
     if (!m || !m.chat || m.chat.type !== 'private' || !m.from || m.from.is_bot) return ok;
     const t = String(m.text || '');
+    const isNew = await regUser(m.from.id);
+    const rm = t.match(/^\/start\s+ref_(\d{5,15})$/);
+    if (isNew && rm && rm[1] !== String(m.from.id)) { try { await dbSet('tgref/' + m.from.id, { by: rm[1], t: Date.now() }); } catch (e) {} }
     if (isAdm(m.from.id)) {
-      if (t === BCB) { await dbSet('tgstate/bc', { mode: 'wait' }); await tg('sendMessage', { chat_id: m.chat.id, text: '✍️ Матни паёмро нависед. Ин паём ба ҳамаи муштариёни бот меравад.\nБарои бекор кардан: /cancel' }); return ok; }
+      if (t === BCB) { await startBc(m.chat.id); return ok; }
       if (t === '/cancel') { await dbDel('tgstate/bc'); await tg('sendMessage', { chat_id: m.chat.id, text: 'Бекор карда шуд.' }); return ok; }
       const st = await dbGet('tgstate/bc');
-      if (st && st.mode === 'wait' && t && !t.startsWith('/') && !Object.values(B).includes(t)) {
-        await dbSet('tgstate/bc', { mode: 'prev', text: t.slice(0, 3500) });
-        const n = Object.keys((await dbGet('tgusers', '&shallow=true')) || {}).length;
-        await tg('sendMessage', { chat_id: m.chat.id, text: `👀 Пешнамоиш:\n\n${t.slice(0, 3500)}\n\n— Гирандагон: ${n}`, reply_markup: { inline_keyboard: [[{ text: '✅ Фиристодан', callback_data: 'bc:go' }, { text: '❌ Бекор', callback_data: 'bc:no' }]] } });
+      if (st && st.mode === 'wait' && t && !t.startsWith('/') && !Object.values(B).includes(t) && t !== ADMB) {
+        await bcPreview(m.chat.id, t);
         return ok;
       }
     }
@@ -279,11 +427,14 @@ export default async (req) => {
       if (s && s.m === 'photo' && L) await topPhoto(m, s, L); else await tg('sendMessage', { chat_id: m.chat.id, text: 'Барои пур кардани баланс аввал «💰 Пур кардани баланс»-ро пахш кунед.' });
       return ok;
     }
-    if (t === '/cancel') { await stDel(m.from.id); await tg('sendMessage', { chat_id: m.chat.id, text: 'Бекор карда шуд.', reply_markup: MENU(m.from.id) }); return ok; }
+    if (t === '/cancel') { await stDel(m.from.id); await tg('sendMessage', { chat_id: m.chat.id, text: 'Бекор карда шуд.', reply_markup: await menuFor(m.from.id) }); return ok; }
     if (t.startsWith('/start')) { await stDel(m.from.id); await regUser(m.from.id); await welcome(m.chat.id, m.from.id); return ok; }
-    if (Object.values(B).includes(t)) { await stDel(m.from.id); await route(m.chat.id, m.from.id, t); return ok; }
+    if (Object.values(B).includes(t) || (isAdm(m.from.id) && (t === ADMB || t === BCB))) { await stDel(m.from.id); await route(m.chat.id, m.from.id, t); return ok; }
     const s = await stGet(m.from.id);
-    if (s && s.m === 'gid') await gotGid(m.chat.id, m.from.id, s, t);
+    if (s && s.m === 'refb' && isAdm(m.from.id)) { const v = +t.replace(',', '.'); if (v >= 0 && v <= 1000) { await dbSet('tgcfg/ref', +v.toFixed(2)); _cfg = null; await stDel(m.from.id); await refAdm(m.chat.id); } else await tg('sendMessage', { chat_id: m.chat.id, text: 'Рақам нависед (0 то 1000):' }); }
+    else if (s && s.m === 'chan' && isAdm(m.from.id)) await addChan(m.chat.id, t);
+    else if (s && s.m === 'find' && isAdm(m.from.id)) await findCust(m.chat.id, t);
+    else if (s && s.m === 'gid') await gotGid(m.chat.id, m.from.id, s, t);
     else if (s && s.m === 'amt') { const a = +(+t.replace(',', '.').replace(/[^\d.]/g, '')).toFixed(2); if (a >= 2 && a <= 100000) await pickCard(m.chat.id, m.from.id, a); else await tg('sendMessage', { chat_id: m.chat.id, text: 'Маблағ нодуруст аст. Ҳадди ақал 2 сомонӣ. Рақам нависед:' }); }
     else await route(m.chat.id, m.from.id, t);
   } catch (e) { console.error('bot', e.message); }
